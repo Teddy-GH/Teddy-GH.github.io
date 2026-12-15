@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tewodros Girma CV</title>
+<meta name="claude:search" content="A one-page printable CV for a senior AI and fullstack engineer, with profile, experience, selected projects, grouped skills, education and languages. Plain black text on white with brick red headings, set to print cleanly on A4 or Letter. Also a resume or curriculum vitae page.">
+<meta name="description" content="CV of Tewodros (Teddy) Girma, Senior AI/Fullstack Engineer.">
+<meta name="theme-color" content="#c8371e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#000,#ede9e3);--soft:light-dark(#4a4540,#b3aca3);--line:light-dark(#d6d1ca,#3a3531);--brick:light-dark(#c8371e,#ec5a3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+main{max-width:860px;margin:0 auto;padding:32px max(5vw,16px) 56px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:28px}
+.top a,.top button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:10px 16px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.role{font-size:19px;margin:6px 0 0}
+.contact{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--soft)}
+h2{font-size:15px;font-weight:700;color:var(--brick);margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:0}
+.job{margin-top:16px;break-inside:avoid}
+.job h3{font-size:17px;margin:0;font-weight:700}
+.job .when{font-size:15px;color:var(--soft)}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin-top:3px}
+.skills{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:6px 18px;margin:0}
+.skills dt{font-weight:700}.skills dd{margin:0}
+@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}.skills dd{margin-bottom:8px}}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;color:#000;font-size:10.5pt;line-height:1.4}
+ main{max-width:none;padding:0}
+ .top{display:none}
+ h2{color:#c8371e;margin-top:16px}
+ a{text-decoration:none}
+ @page{margin:14mm 15mm}
+}
+</style>
+</head>
+<body>
+<main>
+ <div class="top">
+  <a href="index.html">Back to the portfolio</a>
+  <button type="button" onclick="try{window.print()}catch(e){}">Print or save as PDF</button>
+ </div>
+
+ <header>
+  <h1>Tewodros (Teddy) Girma</h1>
+  <p class="role">Senior AI/Fullstack Engineer, 12+ years</p>
+  <ul class="contact">
+   <li><a href="mailto:teddygirma20@gmail.com">teddygirma20@gmail.com</a></li>
+   <li><a href="https://www.linkedin.com/in/tewodros-girma1/" rel="noopener" target="_blank">linkedin.com/in/tewodros-girma1</a></li>
+   <li><a href="https://github.com/Teddy-GH" rel="noopener" target="_blank">github.com/Teddy-GH</a></li>
+   <li>Addis Ababa, Ethiopia (UTC+3)</li>
+   <li>English and Amharic</li>
+  </ul>
+ </header>
+
+ <h2>Profile</h2>
+ <p>I build AI systems that run in production: agents, the tools they call, and the full-stack products around them. Today I turn enterprise APIs into safe, governed tools for AI agents using the Model Context Protocol (MCP), Azure API Management and Python services. Before AI, I spent a decade shipping SaaS, fintech, healthcare and education platforms for clients in the US, Canada and Ethiopia, and leading the teams that built them.</p>
+
+ <h2>Experience</h2>
+ <div class="job">
+  <h3>Senior AI/Fullstack Engineer, Internova Travel Group</h3>
+  <p class="when">Contract, remote (United States), 05/2026 to present</p>
+  <ul>
+   <li>Exposed 10 to 15 travel provider and AI model APIs as MCP tools through a shared Azure API Management gateway, giving AI agents governed, audited access to live travel data.</li>
+   <li>Architect a multi-tenant AI travel booking platform for corporate travel clients on FastAPI, PostgreSQL, Redis, Azure Service Bus and Microsoft Entra ID single sign-on.</li>
+   <li>Build RAG pipelines, streaming AI chat in Next.js and tool-calling workflows across Anthropic, OpenAI and Azure OpenAI models.</li>
+  </ul>
+ </div>
+ <div class="job">
+  <h3>Head of Customer Experience, Kifiya Financial Technologies</h3>
+  <p class="when">Addis Ababa, 03/2026 to present</p>
+  <ul>
+   <li>Lead product engineering for customer-facing platforms: design systems, micro-frontend architecture, performance and observability, with Product, Design and SRE teams; mentor engineers.</li>
+  </ul>
+ </div>
+ <div class="job">
+  <h3>Senior Software Engineer, Kifiya Financial Technologies</h3>
+  <p class="when">Addis Ababa, 01/2025 to 03/2026</p>
+  <ul>
+   <li>Led backend architecture for ShegaFre, an agricultural value chain platform, delivering contract, farmer profile and user management modules with Java Spring Boot and React 19.</li>
+   <li>Built core logic for eVoucher, delivered with the Agricultural Transformation Institute, which distributes farm inputs and loans by credit score.</li>
+   <li>Secured both platforms with Microsoft Identity and JWT, and set the team's unit testing standard.</li>
+  </ul>
+ </div>
+ <div class="job">
+  <h3>Senior Software Engineer and Team Lead, Excellerent Solutions</h3>
+  <p class="when">08/2020 to 07/2025, including client projects for Engage2Excel (Canada) and TeleTracking (United States)</p>
+  <ul>
+   <li>Architected a B2B recognition SaaS for Engage2Excel that grew revenue and customer satisfaction by 20%, at 98% uptime, and led the engineering team that built it.</li>
+   <li>Brought in test-driven development, cutting production bugs by 25%; built a Storybook component library that cut development time by 25%.</li>
+   <li>Shipped the company's first Progressive Web App in Next.js, lifting mobile engagement by 30%.</li>
+   <li>Led delivery of Debias and the EPP platform (10,000+ users) with React, Angular and .NET Core; Azure DevOps CI/CD cut deployment errors by 30%.</li>
+   <li>Built TeleTracking healthcare services with React and Python on AWS Lambda.</li>
+  </ul>
+ </div>
+ <div class="job">
+  <h3>Senior Software Engineer, contracts for Dusseauand and SETVI</h3>
+  <p class="when">05/2023 to 07/2023 and 08/2022 to 10/2022</p>
+  <ul>
+   <li>Built a safety-policy survey platform with branching logic on Next.js, Supabase and Edge Functions; delivered a campaign management feature with React, TypeScript and GraphQL.</li>
+  </ul>
+ </div>
+ <div class="job">
+  <h3>Software Development Engineer, Moha Soft Drinks</h3>
+  <p class="when">10/2016 to 08/2020</p>
+  <ul>
+   <li>Built a React fleet management system for live fuel and vehicle tracking, extended Microsoft Dynamics NAV ERP and automated A/B and multivariate testing.</li>
+  </ul>
+ </div>
+ <div class="job">
+  <h3>Application Developer, Hawassa University</h3>
+  <p class="when">11/2014 to 11/2016</p>
+  <ul>
+   <li>Built an e-learning and campus platform (React, React Native, Node.js) earning over 1 million ETB a month, and integrated the Koha library system, cutting book procurement costs by 23% in the first quarter.</li>
+  </ul>
+ </div>
+
+ <h2>Selected project</h2>
+ <div class="job">
+  <h3>YeneGwezna, an Ethiopian road trip planner</h3>
+  <p>.NET 9 microservices with domain-driven design and CQRS, GPT-4o streaming over server-sent events, Amadeus travel data, Mapbox routing and Stripe payments, with a React, Vite and Tailwind CSS front end.</p>
+ </div>
+
+ <h2>Skills</h2>
+ <dl class="skills">
+  <dt>Agentic AI</dt><dd>MCP servers and tool design, agent orchestration, multi-agent systems, RAG, prompt and evaluation design, LangChain, Anthropic, OpenAI and Azure OpenAI</dd>
+  <dt>Architecture</dt><dd>Multi-tenant SaaS, schema-per-tenant PostgreSQL, microservices and micro-frontends, DDD and CQRS, Microsoft Entra ID, Redis, Azure Service Bus</dd>
+  <dt>Full stack</dt><dd>Python and FastAPI, .NET and C#, Java Spring Boot, Node.js, NestJS, GraphQL, React, Next.js, TypeScript, React Native, PWAs</dd>
+  <dt>Cloud and delivery</dt><dd>Azure and API Management, AWS Lambda, Terraform, Docker, Azure DevOps, GitHub Actions, GitLab CI, TDD with Jest, RTL and xUnit</dd>
+ </dl>
+
+ <h2>Education</h2>
+ <p>BSc in Computer Science, Jimma University</p>
+
+ <h2>Recognition</h2>
+ <p>Client Certificate of Recognition for the Debias survey platform (2022); Certificate of Recognition for a digital advertising board (2018); Employee of the Month, Hawassa University (2015).</p>
+</main>
+</body>
+</html>

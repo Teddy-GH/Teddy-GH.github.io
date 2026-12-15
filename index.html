@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tewodros Girma portfolio</title>
+<link rel="artifact-thumbnail" href="icons/og.png">
+<meta name="claude:search" content="A personal portfolio website for a senior AI and fullstack engineer, with featured case studies, working principles, a career timeline, grouped skills, a printable CV page and a contact section. The owner can sign in to add, edit, reorder and delete projects, roles, skill groups and principles. Its opening picture is an interactive wiring diagram where an AI agent calls tools through a gateway, and tapping a tool sends a sample call. Stone, black and brick red, set in a clean grotesk. Also a resume site, personal brand page, content editor or installable progressive web app.">
+<meta name="description" content="Tewodros (Teddy) Girma, Senior AI/Fullstack Engineer with 12+ years shipping production software. I turn enterprise APIs into governed tools for AI agents and build the full-stack products around them.">
+<meta name="theme-color" content="#e7e4df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Tewodros (Teddy) Girma, Senior AI/Fullstack Engineer">
+<meta property="og:description" content="AI agents are only as good as the tools they call. I build those tools.">
+<meta property="og:image" content="https://teddy-gh.github.io/icons/og.png">
+<meta property="og:url" content="https://teddy-gh.github.io/">
+<link rel="canonical" href="https://teddy-gh.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teddy Girma">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Tewodros Girma","alternateName":"Teddy Girma","jobTitle":"Senior AI/Fullstack Engineer","url":"https://teddy-gh.github.io/","email":"mailto:teddygirma20@gmail.com","sameAs":["https://www.linkedin.com/in/tewodros-girma1/","https://github.com/Teddy-GH"],"knowsAbout":["Agentic AI","Model Context Protocol","Large Language Models","Retrieval-Augmented Generation","Microsoft Azure","Python","FastAPI","Next.js","Multi-tenant SaaS"],"alumniOf":"Jimma University"}
+</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#000,#ede9e3);--soft:light-dark(#4a4540,#b3aca3);
+--panel:light-dark(#fff,#221f1c);--line:light-dark(#c9c4bc,#3a3531);--brick:light-dark(#c8371e,#ec5a3e);
+--shade:light-dark(#cfcac2,#0c0b0a);--wire:light-dark(#8a837b,#6c655e);--dark:light-dark(#000,#0e0d0c);--on-dark:#ede9e3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,48px);max-width:22ch}
+h3{font-size:22px;font-weight:700;line-height:1.2}
+p{margin:0}
+.lede{color:var(--soft);max-width:62ch;margin-top:14px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.mark{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mark i{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--brick);color:#fff;font-style:normal;font-size:14px;border-radius:7px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{text-decoration:none;padding:10px 10px;font-weight:500;font-size:16px;white-space:nowrap;border-radius:6px}
+nav a:hover{background:var(--panel)}
+.skip{position:absolute;left:16px;top:-60px;z-index:9;background:var(--brick);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{top:12px}
+button,.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--brick);border-color:var(--brick);color:#fff}
+#install{display:none;border-color:var(--brick);color:var(--brick);padding:8px 14px}
+#install.show{display:inline-flex}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.02em}
+.hero .who{margin-top:24px;font-size:19px;max-width:44ch}
+.hero .now{margin-top:16px;color:var(--soft);font-size:16px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+figure{margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px 24px;margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--soft)}.facts dd{margin:2px 0 0;font-weight:500;font-size:16px}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(10px,2vw,20px)}
+.board svg{display:block;width:100%;height:auto}
+.board text{fill:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.board .t{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:19px;font-weight:500}
+.tool{cursor:pointer}
+.tool rect.face{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.tool:hover rect.face,.tool.on rect.face{fill:var(--brick);stroke:var(--brick)}
+.tool:hover text,.tool.on text{fill:#fff}
+.tool:focus{outline:none}.tool:focus-visible rect.face{stroke:var(--brick);stroke-width:4}
+.wire{fill:none;stroke:var(--wire);stroke-width:2.5}
+.wire.live{stroke:var(--brick)}
+#log{list-style:none;margin:14px 0 0;padding:0;font:14px/1.45 "IBM Plex Mono",ui-monospace,monospace;min-height:5.8em}
+#log li{padding:5px 0;border-top:1px solid var(--line);color:var(--soft)}
+#log li:first-child{color:var(--ink)}
+#log b{color:var(--brick);font-weight:500}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+
+/* work */
+.work{background:var(--panel)}
+.case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(16px,4vw,56px);padding-block:clamp(26px,3.5vw,40px);border-top:1px solid var(--line)}
+.case:first-of-type{margin-top:36px}
+.fig{font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--brick)}
+.fig small{display:block;font-size:16px;font-weight:500;color:var(--soft);letter-spacing:0;line-height:1.35;margin-top:10px;max-width:20ch}
+.case .meta{font-size:15px;color:var(--soft);margin-top:6px}
+.case h4{margin:18px 0 0;font-size:15px;font-weight:700;color:var(--brick)}
+.case p.body{margin-top:4px;max-width:68ch}
+.case ul{margin:4px 0 0;padding-left:20px;max-width:66ch}
+.case li{margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.tags li{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+
+/* timeline */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px;margin-top:36px}
+.rules h3{font-size:20px;padding-top:14px;border-top:3px solid var(--ink)}
+.rules p{margin-top:10px;color:var(--soft);font-size:16px}
+.axis,.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:20px;align-items:center}
+.axis{margin-top:36px;font-size:14px;color:var(--soft)}
+.ticks{position:relative;height:20px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.row{padding-block:16px;border-top:1px solid var(--line)}
+.row h3{font-size:18px}
+.row .org{font-size:15px;color:var(--soft)}
+.row .note{grid-column:2;font-size:15px;color:var(--soft);max-width:70ch}
+.track{position:relative;height:18px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/13));border-radius:2px}
+.bar{position:absolute;top:2px;bottom:2px;background:var(--ink);border-radius:3px}
+.bar.now{background:var(--brick)}
+
+/* skills */
+.skills{background:var(--dark);color:var(--on-dark)}
+.skills .lede{color:#b3aca3}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 36px;margin-top:40px}
+.groups h3{font-size:18px;color:#ff7a5e;padding-bottom:10px;border-bottom:1px solid #3a3531}
+.groups ul{list-style:none;padding:0;margin:12px 0 0}
+.groups li{padding:4px 0;font-size:16px}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 36px;margin-top:56px;padding-top:32px;border-top:1px solid #3a3531}
+.extra p{color:#cfc8bf;font-size:16px;margin-top:8px}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.contact h2{font-size:clamp(34px,4.6vw,56px);max-width:16ch}
+.links{display:grid;gap:12px}
+.links .btn{justify-content:space-between;width:100%}
+.links .addr{font-size:15px;color:var(--soft)}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .band{padding-block:24px}
+
+
+/* editing */
+[hidden]{display:none!important}
+#editToggle{padding:8px 14px}
+#editToggle[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.admin{display:none}
+body.editing .admin{display:flex}
+.add{margin-top:24px;border-style:dashed;width:100%;justify-content:center}
+.ed{flex-wrap:wrap;gap:6px;margin-top:14px}
+.ed button{min-height:36px;padding:4px 12px;font-size:14px;border-width:1px}
+.ed .del{color:var(--brick);border-color:var(--brick)}
+.row .ed{grid-column:1/-1}
+.skills .ed button,.skills .add{color:var(--on-dark);border-color:#6c655e}
+.skills .ed .del{color:#ff7a5e;border-color:#ff7a5e}
+body.editing [data-id]{outline:1px dashed var(--line);outline-offset:6px;border-radius:2px}
+.importbar{position:sticky;top:61px;z-index:4;background:var(--brick);color:#fff;padding:12px max(5vw,16px)}
+.importbar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.importbar button{border-color:#fff;color:#fff}
+dialog{border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog form{display:grid;gap:8px;padding:clamp(18px,3vw,28px)}
+dialog h2{font-size:26px;margin-bottom:8px}
+dialog label{font-weight:700;font-size:15px;margin-top:8px}
+dialog input,dialog textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+dialog textarea{resize:vertical}
+.err{color:var(--brick);font-weight:700;min-height:1.4em}
+.dlg-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.dlg-actions .primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:10px;max-width:calc(100vw - 24px);box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.toast button{border-color:var(--bg);color:var(--bg);min-height:36px;padding:4px 12px}
+.owner{background:none;border:0;padding:0;min-height:0;font-weight:500;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:900px){
+ .hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .case{grid-template-columns:minmax(0,1fr)}
+ .fig small{max-width:none}
+}
+@media(max-width:640px){
+ nav{display:none}
+ .axis{display:none}
+ .row{grid-template-columns:minmax(0,1fr);gap:8px}
+ .row .note{grid-column:1}
+ .track{background:var(--line)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+<header>
+ <div class="wrap">
+  <a class="mark" href="#top" aria-label="Tewodros Girma, back to top"><i aria-hidden="true">TG</i>Teddy Girma</a>
+  <nav aria-label="Sections">
+   <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="cv.html">CV</a>
+  </nav>
+  <button id="install" type="button">Install app</button>
+  <button id="editToggle" type="button" aria-pressed="false" hidden>Edit site</button>
+ </div>
+</header>
+<div class="importbar" id="importBar" hidden><div class="wrap"><span>Your saved content is empty. Copy the starter content in to start editing it.</span><button type="button" id="importBtn">Copy starter content in</button></div></div>
+
+<main id="top">
+<section class="band hero" aria-labelledby="hero-title">
+ <div class="wrap">
+  <div>
+   <h1 id="hero-title">AI agents are only as good as the tools they call. I build those tools.</h1>
+   <p class="who">I'm Tewodros (Teddy) Girma, a Senior AI/Fullstack Engineer with 12+ years of shipping production software. I turn enterprise APIs into safe, governed tools for AI agents, and build the full-stack products around them.</p>
+   <p class="now">Today I build agent tooling for Internova Travel Group and lead customer experience engineering at Kifiya Financial Technologies.</p>
+   <div class="cta">
+    <a class="btn primary" href="#work">See my work</a>
+    <a class="btn" href="cv.html">Read my CV</a>
+    <a class="btn" href="https://www.linkedin.com/in/tewodros-girma1/" rel="noopener" target="_blank">LinkedIn</a>
+    <a class="btn" href="https://github.com/Teddy-GH" rel="noopener" target="_blank">GitHub</a>
+   </div>
+   <dl class="facts">
+    <div><dt>Based in</dt><dd>Addis Ababa, UTC+3</dd></div>
+    <div><dt>Works with</dt><dd>Teams in the US, Canada and Ethiopia</dd></div>
+    <div><dt>Languages</dt><dd>English and Amharic</dd></div>
+   </dl>
+  </div>
+
+  <figure class="board">
+   <svg id="sb" viewBox="0 0 600 430" role="img" aria-labelledby="sb-title">
+    <title id="sb-title">An AI agent calls five tools through one gateway that checks sign-in, rate limits and tenant rules, and logs every call.</title>
+    <g id="wires"></g>
+    <!-- agent -->
+    <rect x="18" y="171" width="150" height="104" rx="16" fill="var(--shade)"/>
+    <rect x="10" y="163" width="150" height="104" rx="16" fill="var(--ink)"/>
+    <circle cx="40" cy="192" r="7" fill="var(--brick)"/>
+    <text x="54" y="199" font-size="22" font-weight="700" style="fill:var(--bg)">AI agent</text>
+    <text x="26" y="232" font-size="17" style="fill:var(--bg);opacity:.8">plans a trip,</text>
+    <text x="26" y="254" font-size="17" style="fill:var(--bg);opacity:.8">calls tools</text>
+    <!-- gateway -->
+    <rect x="227" y="98" width="128" height="250" rx="12" fill="var(--shade)"/>
+    <rect x="219" y="90" width="128" height="250" rx="12" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+    <text x="283" y="124" font-size="20" font-weight="700" text-anchor="middle">Gateway</text>
+    <g id="checks"></g>
+    <g id="tools"></g>
+    <circle id="pulse" r="8" fill="var(--brick)" opacity="0"/>
+   </svg>
+   <ol id="log" aria-live="polite"></ol>
+   <figcaption>Every tool call an agent makes passes one gateway, so it's authenticated, limited and logged. Tap a tool to send a call. An illustration of the pattern, not live data.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band work" id="work" aria-labelledby="work-title">
+ <div class="wrap">
+  <h2 id="work-title">Selected work</h2>
+  <p class="lede">Production systems for travel, fintech, agriculture, HR tech and education, with the result each one delivered.</p>
+  <div id="cases"><!--pre:cases-->
+ <article class="case" data-id="agent-tool-layer-for-a-global-travel-gro">
+  <p class="fig">10–15<small>enterprise APIs turned into tools AI agents can call</small></p>
+  <div>
+   <h3>Agent tool layer for a global travel group</h3>
+   <p class="meta">Internova Travel Group, 2026 to now</p>
+   <h4>The brief</h4><p class="body">Internova is a New York based family of travel brands with a worldwide network of travel advisors. AI agents need live travel data, but they should never hold raw API keys or see more than one customer&#39;s data.</p>
+   <h4>What I built</h4><ul><li>Exposed travel provider and AI model APIs as Model Context Protocol (MCP) tools through a shared Azure API Management gateway.</li><li>Put sign-in, rate limits, tenant rules and audit logging in the gateway, so every agent call is governed the same way.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>MCP</li><li>Azure API Management</li><li>Python</li><li>FastAPI</li><li>Agentic AI</li></ul>
+   <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="projects" data-id="agent-tool-layer-for-a-global-travel-gro">Edit</button><button type="button" data-act="up" data-col="projects" data-id="agent-tool-layer-for-a-global-travel-gro" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="projects" data-id="agent-tool-layer-for-a-global-travel-gro" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="projects" data-id="agent-tool-layer-for-a-global-travel-gro">Delete</button></div>
+  </div>
+ </article>
+ <article class="case" data-id="multi-tenant-ai-travel-booking-platform">
+  <p class="fig">Many tenants<small>on one platform, each with its own data and single sign-on</small></p>
+  <div>
+   <h3>Multi-tenant AI travel booking platform</h3>
+   <p class="meta">Internova Travel Group, 2026 to now</p>
+   <h4>The brief</h4><p class="body">I lead the architecture of an AI booking platform for corporate travel clients, where each company gets isolated data, its own sign-in and an assistant that can search and act on real bookings.</p>
+   <h4>What I built</h4><ul><li>Designed the core on FastAPI, PostgreSQL with schema-per-tenant isolation, Redis and Azure Service Bus.</li><li>Set up Microsoft Entra ID single sign-on for every client company.</li><li>Built RAG pipelines, streaming chat in Next.js and tool-calling workflows across Anthropic, OpenAI and Azure OpenAI models.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>FastAPI</li><li>PostgreSQL</li><li>Microsoft Entra ID</li><li>RAG</li><li>Next.js</li></ul>
+   <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="projects" data-id="multi-tenant-ai-travel-booking-platform">Edit</button><button type="button" data-act="up" data-col="projects" data-id="multi-tenant-ai-travel-booking-platform" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="projects" data-id="multi-tenant-ai-travel-booking-platform" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="projects" data-id="multi-tenant-ai-travel-booking-platform">Delete</button></div>
+  </div>
+ </article>
+ <article class="case" data-id="recognition-saas-for-engage2excel">
+  <p class="fig">+20%<small>revenue and customer satisfaction, at 98% uptime</small></p>
+  <div>
+   <h3>Recognition SaaS for Engage2Excel</h3>
+   <p class="meta">Excellerent Solutions, client project, 2023 to 2025</p>
+   <h4>The brief</h4><p class="body">I architected an end-to-end B2B employee recognition platform for a Canadian HR tech company, and led the engineering team that built it.</p>
+   <h4>What I built</h4><ul><li>Brought in test-driven development, which cut production bugs by 25%.</li><li>Built a Storybook component library that cut development time by 25%.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>React</li><li>.NET Core</li><li>Storybook</li><li>TDD</li><li>Azure DevOps</li></ul>
+   <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="projects" data-id="recognition-saas-for-engage2excel">Edit</button><button type="button" data-act="up" data-col="projects" data-id="recognition-saas-for-engage2excel" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="projects" data-id="recognition-saas-for-engage2excel" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="projects" data-id="recognition-saas-for-engage2excel">Delete</button></div>
+  </div>
+ </article>
+ <article class="case" data-id="my-company-s-first-progressive-web-app">
+  <p class="fig">+30%<small>mobile user engagement after launch</small></p>
+  <div>
+   <h3>My company&#39;s first Progressive Web App</h3>
+   <p class="meta">Excellerent Solutions, 2020 to 2025</p>
+   <h4>The brief</h4><p class="body">I shipped Excellerent&#39;s first PWA in Next.js: installable on a phone&#39;s home screen, fast on weak networks and usable offline. This portfolio is built the same way.</p>
+   <h4>What I built</h4><ul><li>Led delivery of the EPP enterprise platform for 10,000+ users and the Debias survey platform with React, Angular and .NET Core.</li><li>Set up Azure DevOps CI/CD on those projects, which cut deployment errors by 30%.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>Next.js</li><li>PWA</li><li>Service workers</li><li>React</li></ul>
+   <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="projects" data-id="my-company-s-first-progressive-web-app">Edit</button><button type="button" data-act="up" data-col="projects" data-id="my-company-s-first-progressive-web-app" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="projects" data-id="my-company-s-first-progressive-web-app" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="projects" data-id="my-company-s-first-progressive-web-app">Delete</button></div>
+  </div>
+ </article>
+ <article class="case" data-id="shegafre-and-evoucher">
+  <p class="fig">2 platforms<small>for Ethiopian farmers, agribusinesses and lenders</small></p>
+  <div>
+   <h3>ShegaFre and eVoucher</h3>
+   <p class="meta">Kifiya Financial Technologies, 2025 to 2026</p>
+   <h4>The brief</h4><p class="body">ShegaFre organizes the agricultural value chain for farmers, agribusinesses and buyers. eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans to farmers based on credit score.</p>
+   <h4>What I built</h4><ul><li>Led backend architecture on clean architecture with Java Spring Boot, and built the contract, farmer profile and user management modules.</li><li>Secured both platforms with Microsoft Identity and JWT, and set the team&#39;s unit testing standard.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>Java Spring Boot</li><li>React 19</li><li>Microsoft Identity</li><li>Clean architecture</li></ul>
+   <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="projects" data-id="shegafre-and-evoucher">Edit</button><button type="button" data-act="up" data-col="projects" data-id="shegafre-and-evoucher" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="projects" data-id="shegafre-and-evoucher" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="projects" data-id="shegafre-and-evoucher">Delete</button></div>
+  </div>
+ </article>
+ <article class="case" data-id="e-learning-and-campus-platform">
+  <p class="fig">1M+ ETB<small>a month in revenue for the university</small></p>
+  <div>
+   <h3>E-learning and campus platform</h3>
+   <p class="meta">Hawassa University, 2014 to 2016</p>
+   <h4>The brief</h4><p class="body">My first production system: e-learning and campus management for the whole university community, on web and mobile.</p>
+   <h4>What I built</h4><ul><li>Integrated the Koha library system into the digital library, cutting book procurement costs by 23% in the first quarter.</li><li>Built LabSys, a chemical inventory and lab management system for researchers and students.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>React</li><li>React Native</li><li>Node.js</li></ul>
+   <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="projects" data-id="e-learning-and-campus-platform">Edit</button><button type="button" data-act="up" data-col="projects" data-id="e-learning-and-campus-platform" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="projects" data-id="e-learning-and-campus-platform" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="projects" data-id="e-learning-and-campus-platform">Delete</button></div>
+  </div>
+ </article>
+ <article class="case" data-id="yenegwezna-an-ethiopian-road-trip-planne">
+  <p class="fig">Side project<small>built end to end in my own time</small></p>
+  <div>
+   <h3>YeneGwezna, an Ethiopian road trip planner</h3>
+   <p class="meta">Personal project</p>
+   <h4>The brief</h4><p class="body">A trip planner that plans Ethiopian road trips with an AI assistant, live routes and payments.</p>
+   <h4>What I built</h4><ul><li>.NET 9 microservices with domain-driven design, CQRS and an outbox processor.</li><li>GPT-4o answers streamed over server-sent events, with Amadeus travel data, Mapbox routing and Stripe payments.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>.NET 9</li><li>GPT-4o</li><li>Mapbox</li><li>React</li><li>Tailwind CSS</li></ul>
+   <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="projects" data-id="yenegwezna-an-ethiopian-road-trip-planne">Edit</button><button type="button" data-act="up" data-col="projects" data-id="yenegwezna-an-ethiopian-road-trip-planne" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="projects" data-id="yenegwezna-an-ethiopian-road-trip-planne" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="projects" data-id="yenegwezna-an-ethiopian-road-trip-planne">Delete</button></div>
+  </div>
+ </article><!--/pre--></div>
+  <button type="button" class="admin add" data-act="add" data-col="projects">Add a project</button>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-title">
+ <div class="wrap">
+  <h2 id="how-title">How I work</h2>
+  <div class="rules" id="principles"><!--pre:principles--><div data-id="rules-live-in-the-gateway-not-the-prompt"><h3>Rules live in the gateway, not the prompt</h3><p>Sign-in, rate limits, tenant rules and audit logs belong in infrastructure, so every agent call is governed the same way and a clever prompt can&#39;t talk its way past them.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt">Edit</button><button type="button" data-act="up" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt">Delete</button></div></div><div data-id="one-customer-never-sees-another-s-data"><h3>One customer never sees another&#39;s data</h3><p>On multi-tenant platforms I design isolation into the database, the sign-in and the AI layer, and test it, including what the model can reach.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="one-customer-never-sees-another-s-data">Edit</button><button type="button" data-act="up" data-col="principles" data-id="one-customer-never-sees-another-s-data" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="one-customer-never-sees-another-s-data" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="one-customer-never-sees-another-s-data">Delete</button></div></div><div data-id="tests-come-first-then-speed"><h3>Tests come first, then speed</h3><p>Test-driven development and CI/CD are how my teams ship often without breaking what customers rely on.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="tests-come-first-then-speed">Edit</button><button type="button" data-act="up" data-col="principles" data-id="tests-come-first-then-speed" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="tests-come-first-then-speed" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="tests-come-first-then-speed">Delete</button></div></div><div data-id="judge-the-work-by-what-it-changed"><h3>Judge the work by what it changed</h3><p>Revenue, engagement, cost and bugs in production are the measures I report, not lines of code or tickets closed.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="judge-the-work-by-what-it-changed">Edit</button><button type="button" data-act="up" data-col="principles" data-id="judge-the-work-by-what-it-changed" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="judge-the-work-by-what-it-changed" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="judge-the-work-by-what-it-changed">Delete</button></div></div><!--/pre--></div>
+  <button type="button" class="admin add" data-act="add" data-col="principles">Add a principle</button>
+ </div>
+</section>
+
+<section class="band work" id="experience" aria-labelledby="exp-title">
+ <div class="wrap">
+  <h2 id="exp-title">12 years of shipping, from campus systems to AI agents</h2>
+  <p class="lede">Each bar is a role, on one shared timeline from 2014 to today. Brick marks the roles I hold now.</p>
+  <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"><!--pre:ticks--><span style="left:0.00%">2014</span><span style="left:15.38%">2016</span><span style="left:30.77%">2018</span><span style="left:46.15%">2020</span><span style="left:61.54%">2022</span><span style="left:76.92%">2024</span><span style="left:92.31%">2026</span><!--/pre--></div></div>
+  <div id="rows"><!--pre:rows-->
+ <div class="row" data-id="senior-ai-fullstack-engineer-internova-t">
+  <div><h3>Senior AI/Fullstack Engineer</h3><p class="org">Internova Travel Group, contract, remote</p></div>
+  <div class="track" style="--years:13" role="img" aria-label="2026 to now"><span class="bar now" style="left:94.87%;width:4.49%"></span></div>
+  <p class="note">Agent tool layer and multi-tenant AI travel booking platform.</p>
+  <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="roles" data-id="senior-ai-fullstack-engineer-internova-t">Edit</button><button type="button" data-act="up" data-col="roles" data-id="senior-ai-fullstack-engineer-internova-t" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="roles" data-id="senior-ai-fullstack-engineer-internova-t" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="roles" data-id="senior-ai-fullstack-engineer-internova-t">Delete</button></div>
+ </div>
+ <div class="row" data-id="head-of-customer-experience-kifiya-finan">
+  <div><h3>Head of Customer Experience</h3><p class="org">Kifiya Financial Technologies</p></div>
+  <div class="track" style="--years:13" role="img" aria-label="2026 to now"><span class="bar now" style="left:93.59%;width:5.77%"></span></div>
+  <p class="note">Lead product engineering for customer-facing platforms: design systems, micro-frontends, performance and observability, with Product, Design and SRE.</p>
+  <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="roles" data-id="head-of-customer-experience-kifiya-finan">Edit</button><button type="button" data-act="up" data-col="roles" data-id="head-of-customer-experience-kifiya-finan" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="roles" data-id="head-of-customer-experience-kifiya-finan" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="roles" data-id="head-of-customer-experience-kifiya-finan">Delete</button></div>
+ </div>
+ <div class="row" data-id="senior-software-engineer-kifiya-financia">
+  <div><h3>Senior Software Engineer</h3><p class="org">Kifiya Financial Technologies</p></div>
+  <div class="track" style="--years:13" role="img" aria-label="2025 to 2026"><span class="bar" style="left:84.62%;width:8.97%"></span></div>
+  <p class="note">ShegaFre and eVoucher platforms.</p>
+  <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="roles" data-id="senior-software-engineer-kifiya-financia">Edit</button><button type="button" data-act="up" data-col="roles" data-id="senior-software-engineer-kifiya-financia" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="roles" data-id="senior-software-engineer-kifiya-financia" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="roles" data-id="senior-software-engineer-kifiya-financia">Delete</button></div>
+ </div>
+ <div class="row" data-id="senior-software-engineer-and-team-lead-e">
+  <div><h3>Senior Software Engineer and Team Lead</h3><p class="org">Excellerent Solutions</p></div>
+  <div class="track" style="--years:13" role="img" aria-label="2020 to 2025"><span class="bar" style="left:50.64%;width:37.82%"></span></div>
+  <p class="note">SaaS, healthcare and research platforms for US and Canadian clients, including Engage2Excel and TeleTracking.</p>
+  <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="roles" data-id="senior-software-engineer-and-team-lead-e">Edit</button><button type="button" data-act="up" data-col="roles" data-id="senior-software-engineer-and-team-lead-e" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="roles" data-id="senior-software-engineer-and-team-lead-e" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="roles" data-id="senior-software-engineer-and-team-lead-e">Delete</button></div>
+ </div>
+ <div class="row" data-id="senior-software-engineer-contracts-setvi">
+  <div><h3>Senior Software Engineer, contracts</h3><p class="org">SETVI and Dusseauand</p></div>
+  <div class="track" style="--years:13" role="img" aria-label="2022 to 2022, 2023 to 2023"><span class="bar" style="left:66.03%;width:1.28%"></span><span class="bar" style="left:71.79%;width:1.28%"></span></div>
+  <p class="note">Campaign management with React and GraphQL; a survey platform on Next.js and Supabase.</p>
+  <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="roles" data-id="senior-software-engineer-contracts-setvi">Edit</button><button type="button" data-act="up" data-col="roles" data-id="senior-software-engineer-contracts-setvi" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="roles" data-id="senior-software-engineer-contracts-setvi" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="roles" data-id="senior-software-engineer-contracts-setvi">Delete</button></div>
+ </div>
+ <div class="row" data-id="software-development-engineer-moha-soft-">
+  <div><h3>Software Development Engineer</h3><p class="org">Moha Soft Drinks</p></div>
+  <div class="track" style="--years:13" role="img" aria-label="2016 to 2020"><span class="bar" style="left:21.15%;width:29.49%"></span></div>
+  <p class="note">Fleet management and fuel tracking in React, e-commerce in Node.js, Dynamics NAV ERP.</p>
+  <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="roles" data-id="software-development-engineer-moha-soft-">Edit</button><button type="button" data-act="up" data-col="roles" data-id="software-development-engineer-moha-soft-" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="roles" data-id="software-development-engineer-moha-soft-" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="roles" data-id="software-development-engineer-moha-soft-">Delete</button></div>
+ </div>
+ <div class="row" data-id="application-developer-hawassa-university">
+  <div><h3>Application Developer</h3><p class="org">Hawassa University</p></div>
+  <div class="track" style="--years:13" role="img" aria-label="2014 to 2016"><span class="bar" style="left:6.41%;width:15.38%"></span></div>
+  <p class="note">E-learning and campus platform, library and lab systems.</p>
+  <div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="roles" data-id="application-developer-hawassa-university">Edit</button><button type="button" data-act="up" data-col="roles" data-id="application-developer-hawassa-university" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="roles" data-id="application-developer-hawassa-university" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="roles" data-id="application-developer-hawassa-university">Delete</button></div>
+ </div><!--/pre--></div>
+  <button type="button" class="admin add" data-act="add" data-col="roles">Add a role</button>
+ </div>
+</section>
+
+<section class="band skills" id="skills" aria-labelledby="skills-title">
+ <div class="wrap">
+  <h2 id="skills-title">What I bring to a team</h2>
+  <p class="lede">Agentic AI on top of a decade of full-stack and architecture work, which is what gets AI out of the demo and into production.</p>
+  <div class="groups" id="groups"><!--pre:groups--><div data-id="agentic-ai-and-llms"><h3>Agentic AI and LLMs</h3><ul><li>Model Context Protocol (MCP) servers and tool design</li><li>Agent orchestration and multi-agent systems</li><li>RAG pipelines</li><li>Prompt and evaluation design</li><li>Streaming AI interfaces</li><li>Anthropic, OpenAI and Azure OpenAI</li><li>LangChain</li></ul><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="skills" data-id="agentic-ai-and-llms">Edit</button><button type="button" data-act="up" data-col="skills" data-id="agentic-ai-and-llms" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="skills" data-id="agentic-ai-and-llms" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="skills" data-id="agentic-ai-and-llms">Delete</button></div></div><div data-id="architecture"><h3>Architecture</h3><ul><li>Multi-tenant SaaS</li><li>Schema-per-tenant PostgreSQL</li><li>Microservices and micro-frontends</li><li>Domain-driven design and CQRS</li><li>Microsoft Entra ID single sign-on</li><li>Redis and Azure Service Bus</li></ul><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="skills" data-id="architecture">Edit</button><button type="button" data-act="up" data-col="skills" data-id="architecture" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="skills" data-id="architecture" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="skills" data-id="architecture">Delete</button></div></div><div data-id="full-stack"><h3>Full stack</h3><ul><li>Python and FastAPI</li><li>.NET and C#</li><li>Java Spring Boot</li><li>Node.js, NestJS and GraphQL</li><li>React, Next.js and TypeScript</li><li>React Native and PWAs</li></ul><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="skills" data-id="full-stack">Edit</button><button type="button" data-act="up" data-col="skills" data-id="full-stack" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="skills" data-id="full-stack" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="skills" data-id="full-stack">Delete</button></div></div><div data-id="cloud-and-delivery"><h3>Cloud and delivery</h3><ul><li>Microsoft Azure and API Management</li><li>AWS Lambda and Terraform</li><li>Docker</li><li>CI/CD with Azure DevOps, GitHub Actions and GitLab</li><li>TDD with Jest, RTL and xUnit</li></ul><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="skills" data-id="cloud-and-delivery">Edit</button><button type="button" data-act="up" data-col="skills" data-id="cloud-and-delivery" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="skills" data-id="cloud-and-delivery" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="skills" data-id="cloud-and-delivery">Delete</button></div></div><div data-id="leadership"><h3>Leadership</h3><ul><li>Head of Customer Experience at a fintech</li><li>Team lead across client engagements</li><li>Design reviews for rules engines and AI output safety</li><li>Testing and CI/CD standards that stick</li></ul><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="skills" data-id="leadership">Edit</button><button type="button" data-act="up" data-col="skills" data-id="leadership" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="skills" data-id="leadership" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="skills" data-id="leadership">Delete</button></div></div><!--/pre--></div>
+  <button type="button" class="admin add" data-act="add" data-col="skills">Add a skill group</button>
+  <div class="extra">
+   <div><h3>Education</h3><p>BSc in Computer Science, Jimma University</p></div>
+   <div><h3>Recognition</h3><p>Client Certificate of Recognition for the Debias survey platform, 2022. Certificate of Recognition for a digital advertising board, 2018. Employee of the Month at Hawassa University, 2015.</p></div>
+   <div><h3>Languages</h3><p>English, full professional. Amharic, native.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-title">
+ <div class="wrap">
+  <div>
+   <h2 id="contact-title">Have a hard problem where AI meets real business systems?</h2>
+   <p class="lede">I'm glad to talk about senior AI engineering, agent tooling and architecture roles.</p>
+  </div>
+  <div class="links">
+   <a class="btn primary" href="https://www.linkedin.com/in/tewodros-girma1/" rel="noopener" target="_blank">Message me on LinkedIn</a>
+   <p class="addr">linkedin.com/in/tewodros-girma1</p>
+   <a class="btn" href="mailto:teddygirma20@gmail.com">Email me</a>
+   <p class="addr">teddygirma20@gmail.com</p>
+   <a class="btn" href="https://github.com/Teddy-GH" rel="noopener" target="_blank">See my code on GitHub</a>
+   <p class="addr">github.com/Teddy-GH</p>
+   <a class="btn" href="cv.html">Read my CV</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="band"><div class="wrap">
+  <span>Tewodros (Teddy) Girma, ቴዎድሮስ ግርማ</span>
+  <span>This site works offline and installs as an app.</span>
+  <button type="button" class="owner" id="signin" hidden>Owner sign-in</button>
+  <button type="button" class="owner" id="signout" hidden>Sign out</button>
+ </div></div>
+</footer>
+
+<dialog id="editor" aria-labelledby="editTitle"><form id="editForm" method="dialog" novalidate>
+ <h2 id="editTitle">Edit</h2>
+ <div id="editFields" style="display:grid;gap:4px"></div>
+ <p class="err" id="editErr" role="alert"></p>
+ <div class="dlg-actions"><button type="button" id="cancelBtn">Cancel</button><button type="submit" class="primary" id="saveBtn">Save</button></div>
+</form></dialog>
+<dialog id="signinDlg" aria-labelledby="signinTitle"><form id="signinForm" novalidate>
+ <h2 id="signinTitle">Owner sign-in</h2>
+ <label for="signinEmail">Your email</label><input id="signinEmail" type="email" autocomplete="email" required>
+ <p class="err" id="signinMsg" role="status"></p>
+ <div class="dlg-actions"><button type="button" id="signinCancel">Close</button><button type="submit" class="primary">Email me a link</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* switchboard */
+const NS='http://www.w3.org/2000/svg';
+const tools=[['find_flights','Flights'],['hotel_rates','Hotels'],['trip_policy','Travel policy'],['ask_model','AI model'],['booking_status','Bookings']];
+const checks=['Sign-in','Rate limit','Tenant rules','Audit log'];
+const sb=document.getElementById('sb');
+const W=document.getElementById('wires'),T=document.getElementById('tools'),C=document.getElementById('checks');
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+checks.forEach((c,i)=>{
+ const y=146+i*46;
+ const r=mk('rect',{x:227,y,width:112,height:34,rx:6,fill:'var(--bg)',class:'chk'},C);
+ const t=mk('text',{x:283,y:y+23,'font-size':16,'text-anchor':'middle'},C);t.textContent=c;
+});
+const inPath=mk('path',{d:'M160 215 C 190 215, 190 215, 219 215',class:'wire'},W);
+const outPaths=tools.map((t,i)=>{
+ const cy=33+i*82+28;
+ return mk('path',{d:`M347 215 C 380 215, 378 ${cy}, 408 ${cy}`,class:'wire'},W);
+});
+const toolEls=tools.map(([name,label],i)=>{
+ const y=33+i*82;
+ const g=mk('g',{class:'tool',tabindex:0,role:'button','aria-label':`Send a ${label.toLowerCase()} call: ${name}`},T);
+ mk('rect',{x:414,y:y+6,width:178,height:56,rx:10,fill:'var(--shade)'},g);
+ mk('rect',{x:408,y,width:178,height:56,rx:10,class:'face'},g);
+ const t=mk('text',{x:497,y:y+35,'text-anchor':'middle',class:'t'},g);t.textContent=name;
+ return g;
+});
+const pulse=document.getElementById('pulse');
+const log=document.getElementById('log');
+const msgs=[
+ 'passed sign-in, rate limit and tenant rules. Logged.',
+ 'returned 5 fields the agent needs, not the full payload. Logged.',
+ 'checked against the company travel policy. Logged.',
+ 'routed to the approved model for this tenant. Logged.',
+ 'read-only call, scoped to this traveller. Logged.'
+];
+let busy=false,n=0;
+const run=(path,ms)=>new Promise(res=>{
+ path.classList.add('live');
+ if(reduce){res();return}
+ const len=path.getTotalLength(),t0=performance.now();
+ pulse.setAttribute('opacity',1);
+ const step=now=>{
+  const k=Math.min(1,(now-t0)/ms),p=path.getPointAtLength(len*k);
+  pulse.setAttribute('cx',p.x);pulse.setAttribute('cy',p.y);
+  k<1?requestAnimationFrame(step):res();
+ };
+ requestAnimationFrame(step);
+});
+const call=async i=>{
+ if(busy)return;busy=true;
+ toolEls.forEach(e=>e.classList.remove('on'));
+ toolEls[i].classList.add('on');
+ await run(inPath,380);
+ const cs=[...C.querySelectorAll('.chk')];
+ for(const c of cs){c.setAttribute('fill','var(--brick)');if(!reduce)await new Promise(r=>setTimeout(r,110))}
+ await run(outPaths[i],520);
+ pulse.setAttribute('opacity',0);
+ n++;
+ const li=document.createElement('li');
+ li.innerHTML=`<b>${esc(tools[i][0])}</b> ${esc(msgs[i])}`;
+ log.prepend(li);
+ while(log.children.length>3)log.lastChild.remove();
+ setTimeout(()=>{
+  cs.forEach(c=>c.setAttribute('fill','var(--bg)'));
+  inPath.classList.remove('live');outPaths[i].classList.remove('live');
+  toolEls[i].classList.remove('on');busy=false;
+ },reduce?200:700);
+};
+toolEls.forEach((g,i)=>{
+ g.addEventListener('click',()=>call(i));
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();call(i)}});
+});
+setTimeout(()=>call(0),reduce?0:700);
+
+/* render:start */
+const ym2y=s=>{const m=/^(\d{4})-(\d{2})$/.exec(s);return m?+m[1]+(+m[2]-1)/12:null};
+const parsePeriod=p=>{const m=/^\s*(\d{4}-\d{2})\s+to\s+(\d{4}-\d{2}|now)\s*$/i.exec(p||'');return m?[ym2y(m[1]),/now/i.test(m[2])?null:ym2y(m[2])]:null};
+const tools_=(col,id)=>`<div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="${col}" data-id="${esc(id)}">Edit</button><button type="button" data-act="up" data-col="${col}" data-id="${esc(id)}" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="${col}" data-id="${esc(id)}" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="${col}" data-id="${esc(id)}">Delete</button></div>`;
+const R={
+ projects:list=>list.map(c=>`
+ <article class="case" data-id="${esc(c.id)}">
+  <p class="fig">${esc(c.fig||'')}<small>${esc(c.cap||'')}</small></p>
+  <div>
+   <h3>${esc(c.title)}</h3>
+   <p class="meta">${esc(c.meta||'')}</p>
+   ${c.body?`<h4>The brief</h4><p class="body">${esc(c.body)}</p>`:''}
+   ${(c.points||[]).length?`<h4>What I built</h4><ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+   ${(c.tags||[]).length?`<ul class="tags" aria-label="Stack">${c.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+   ${tools_('projects',c.id)}
+  </div>
+ </article>`).join(''),
+ roles:(list,NOW)=>{
+  const starts=list.flatMap(r=>(r.periods||[]).map(parsePeriod).filter(Boolean).map(p=>p[0]));
+  const Y0=Math.floor(Math.min(2014,...starts)),Y1=Math.max(Math.ceil(NOW),2027);
+  const pct=y=>((y-Y0)/(Y1-Y0)*100);
+  const ticks=[];for(let y=Y0;y<=Y1;y+=2)ticks.push(`<span style="left:${pct(y).toFixed(2)}%">${y}</span>`);
+  const rows=list.map(r=>{
+   const ps=(r.periods||[]).map(parsePeriod).filter(Boolean);
+   const label=ps.map(([a,b])=>`${Math.floor(a)} to ${b?Math.floor(b):'now'}`).join(', ');
+   return `
+ <div class="row" data-id="${esc(r.id)}">
+  <div><h3>${esc(r.title)}</h3><p class="org">${esc(r.org||'')}</p></div>
+  <div class="track" style="--years:${Y1-Y0}" role="img" aria-label="${esc(label)}">${ps.map(([a,b])=>`<span class="bar${b?'':' now'}" style="left:${pct(a).toFixed(2)}%;width:${Math.max(.6,pct(b??NOW)-pct(a)).toFixed(2)}%"></span>`).join('')}</div>
+  <p class="note">${esc(r.note||'')}</p>
+  ${tools_('roles',r.id)}
+ </div>`}).join('');
+  return {ticks:ticks.join(''),rows};
+ },
+ skills:list=>list.map(g=>`<div data-id="${esc(g.id)}"><h3>${esc(g.name)}</h3><ul>${(g.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${tools_('skills',g.id)}</div>`).join(''),
+ principles:list=>list.map(p=>`<div data-id="${esc(p.id)}"><h3>${esc(p.title)}</h3><p>${esc(p.text||'')}</p>${tools_('principles',p.id)}</div>`).join('')
+};
+const sortList=l=>[...(l||[])].sort((a,b)=>(a.order??0)-(b.order??0));
+const renderAll=(data,NOW)=>{
+ const t=R.roles(sortList(data.roles),NOW);
+ return {cases:R.projects(sortList(data.projects)),ticks:t.ticks,rows:t.rows,groups:R.skills(sortList(data.skills)),principles:R.principles(sortList(data.principles))};
+};
+/* render:end */
+
+/* content: load, keep, edit */
+const COLS=['projects','roles','skills','principles'];
+const CACHE='tg-content-v1';
+const $=id=>document.getElementById(id);
+let data=null,seed=null,store=null,canEdit=false,editing=false,needsImport=false;
+const norm=d=>{const o={};COLS.forEach(c=>o[c]=Array.isArray(d&&d[c])?d[c]:[]);return o};
+const nowY=()=>{const d=new Date();return d.getFullYear()+d.getMonth()/12};
+const paint=()=>{
+ if(!data)return;
+ const h=renderAll(data,nowY());
+ for(const k in h)$(k).innerHTML=h[k];
+};
+const cacheGet=()=>{try{return JSON.parse(localStorage.getItem(CACHE))}catch(e){return null}};
+const cacheSet=d=>{try{localStorage.setItem(CACHE,JSON.stringify(d))}catch(e){}};
+
+const toastEl=$('toast');let toastT=0;
+const toast=(msg,undo)=>{
+ clearTimeout(toastT);
+ toastEl.innerHTML='';const p=document.createElement('span');p.textContent=msg;toastEl.append(p);
+ if(undo){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=()=>{toastEl.hidden=true;undo()};toastEl.append(b)}
+ toastEl.hidden=false;toastT=setTimeout(()=>toastEl.hidden=true,undo?9000:5000);
+};
+
+/* backends */
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)});
+const supaStore=async cfg=>{
+ await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+ const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+ const {data:{session}}=await sb.auth.getSession();
+ const chk=r=>{if(r.error)throw r.error;return r};
+ return {kind:'supabase',sb,signedIn:!!session,canEdit:!!session,
+  async list(){const r=chk(await sb.from('content').select('id,collection,data'));const out={};COLS.forEach(c=>out[c]=[]);for(const row of r.data)if(out[row.collection])out[row.collection].push({...row.data,id:row.id});return out},
+  async put(col,id,doc){chk(await sb.from('content').upsert({id,collection:col,data:doc,updated_at:new Date().toISOString()},{onConflict:'collection,id'}))},
+  async del(col,id){chk(await sb.from('content').delete().eq('collection',col).eq('id',id))}};
+};
+const claudeStore=async()=>{
+ const db=await window.claude.use('db');if(!db)return null;
+ let owner=false;try{const u=await window.claude.use('user');owner=!!(u&&await u.isOwner())}catch(e){}
+ return {kind:'claude',canEdit:owner,
+  async list(){const out={};for(const c of COLS){const s=await db.collection(c).get();out[c]=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}))}return out},
+  put:(col,id,doc)=>db.doc(col+'/'+id).set(doc),
+  del:(col,id)=>db.doc(col+'/'+id).delete()};
+};
+const connect=async()=>{
+ const cfg=window.SITE_CONFIG||{};
+ try{
+  if(cfg.supabaseUrl&&cfg.supabaseAnonKey)store=await supaStore(cfg);
+  else if(window.claude&&window.claude.use)store=await claudeStore();
+ }catch(e){store=null}
+ if(cfg.supabaseUrl&&store&&!store.signedIn)$('signin').hidden=false;
+ if(!store)return;
+ let live=null;
+ try{live=await Promise.race([store.list(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])}
+ catch(e){toast('Showing the last saved copy. The live content could not be reached.');}
+ if(live){
+  const count=COLS.reduce((n,c)=>n+live[c].length,0);
+  if(count){data=norm(live);cacheSet(data);paint()}else needsImport=true;
+ }
+ canEdit=!!store.canEdit&&!!live;
+ if(canEdit){$('editToggle').hidden=false;if(store.kind==='supabase')$('signout').hidden=false}
+};
+
+/* edit mode */
+const setEditing=on=>{
+ editing=on;document.body.classList.toggle('editing',on);
+ $('editToggle').textContent=on?'Done editing':'Edit site';
+ $('editToggle').setAttribute('aria-pressed',on);
+ $('importBar').hidden=!(on&&needsImport);
+};
+$('editToggle').addEventListener('click',()=>setEditing(!editing));
+
+const SCHEMA={
+ projects:{label:'project',fields:[['title','Title'],['meta','Company and dates'],['fig','Headline figure, like +20%'],['cap','What the figure means'],['body','The brief','area'],['points','What I built, one point per line','lines'],['tags','Stack, separated by commas','tags']]},
+ roles:{label:'role',fields:[['title','Job title'],['org','Company'],['periods','Dates, one period per line, like 2020-08 to 2025-07 or 2026-05 to now','lines'],['note','One-line summary','area']]},
+ skills:{label:'skill group',fields:[['name','Group name'],['items','Skills, one per line','lines']]},
+ principles:{label:'principle',fields:[['title','Principle'],['text','What it means in practice','area']]}
+};
+const dlg=$('editor'),form=$('editForm');let cur=null;
+const openEditor=(col,id)=>{
+ const s=SCHEMA[col],item=id?data[col].find(x=>x.id===id):null;
+ cur={col,id};
+ $('editTitle').textContent=(item?'Edit ':'Add a ')+s.label;
+ $('editFields').innerHTML=s.fields.map(([k,label,type])=>{
+  const v=item?item[k]:'';
+  const val=type==='lines'?(v||[]).join('\n'):type==='tags'?(v||[]).join(', '):(v||'');
+  const fid='f-'+k;
+  return type==='area'||type==='lines'
+   ?`<label for="${fid}">${esc(label)}</label><textarea id="${fid}" name="${k}" rows="${type==='lines'?5:3}">${esc(val)}</textarea>`
+   :`<label for="${fid}">${esc(label)}</label><input id="${fid}" name="${k}" value="${esc(val)}" autocomplete="off">`;
+ }).join('');
+ $('editErr').textContent='';
+ dlg.showModal();
+ const first=form.querySelector('input,textarea');first&&first.focus();
+};
+const readForm=col=>{
+ const out={};
+ for(const [k,,type] of SCHEMA[col].fields){
+  const v=(form.elements[k].value||'').trim();
+  out[k]=type==='lines'?v.split('\n').map(x=>x.trim()).filter(Boolean):type==='tags'?v.split(',').map(x=>x.trim()).filter(Boolean):v;
+ }
+ return out;
+};
+const slugify=s=>(s||'item').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,36)||'item';
+const save=async(col,id,doc)=>{
+ const body={...doc};delete body.id;
+ await store.put(col,id,body);
+};
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const {col,id}=cur,vals=readForm(col),first=SCHEMA[col].fields[0][0];
+ if(!vals[first]){$('editErr').textContent=`Add a ${SCHEMA[col].fields[0][1].toLowerCase()} to save.`;return}
+ if(col==='roles'){const bad=vals.periods.find(p=>!parsePeriod(p));if(bad||!vals.periods.length){$('editErr').textContent='Write each period like 2020-08 to 2025-07, or 2026-05 to now.';return}}
+ const list=data[col];const old=id?list.find(x=>x.id===id):null;
+ let nid=id;if(!nid){nid=slugify(vals[first]);while(list.some(x=>x.id===nid))nid+= '-2'}
+ const doc={...(old||{}),...vals,id:nid,order:old?old.order:Math.max(0,...list.map(x=>x.order||0))+10};
+ $('saveBtn').disabled=true;
+ try{await save(col,nid,doc);data[col]=old?list.map(x=>x.id===nid?doc:x):[...list,doc];cacheSet(data);paint();dlg.close();toast(old?'Saved.':`Added “${vals[first]}”.`)}
+ catch(err){$('editErr').textContent='Could not save. Check your connection and try again.'}
+ finally{$('saveBtn').disabled=false}
+});
+$('cancelBtn').addEventListener('click',()=>dlg.close());
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-act]');if(!b||!canEdit)return;
+ const {act,col,id}=b.dataset;
+ if(needsImport){toast('Copy the starter content in first, then edit it.');return}
+ if(!data)data=norm(null);
+ if(act==='add')return openEditor(col,null);
+ if(act==='edit')return openEditor(col,id);
+ const list=sortList(data[col]),i=list.findIndex(x=>x.id===id);if(i<0)return;
+ const item=list[i];
+ if(act==='delete'){
+  const name=item.title||item.name;
+  try{await store.del(col,id)}catch(err){toast('Could not delete. Check your connection and try again.');return}
+  data[col]=data[col].filter(x=>x.id!==id);cacheSet(data);paint();
+  toast(`Deleted “${name}”.`,async()=>{try{await save(col,id,item);data[col]=[...data[col],item];cacheSet(data);paint();toast('Restored.')}catch(err){toast('Could not restore. Check your connection.')}});
+  return;
+ }
+ const j=act==='up'?i-1:i+1;if(j<0||j>=list.length)return;
+ const other=list[j],a={...item,order:other.order},o={...other,order:item.order};
+ if(a.order===o.order){a.order=(j+1)*10;o.order=(i+1)*10}
+ try{await save(col,a.id,a);await save(col,o.id,o)}catch(err){toast('Could not move it. Check your connection and try again.');return}
+ data[col]=data[col].map(x=>x.id===a.id?a:x.id===o.id?o:x);cacheSet(data);paint();
+ const again=document.querySelector(`[data-act="${act}"][data-id="${CSS.escape(id)}"]`);again&&again.focus();
+});
+
+$('importBtn').addEventListener('click',async()=>{
+ if(!seed||!store)return;
+ $('importBtn').disabled=true;
+ try{
+  for(const c of COLS)for(const it of seed[c])await save(c,it.id,it);
+  data=JSON.parse(JSON.stringify(seed));cacheSet(data);needsImport=false;paint();setEditing(true);toast('Starter content copied in. You can edit it now.');
+ }catch(err){toast('Could not copy everything. Try again.')}
+ finally{$('importBtn').disabled=false}
+});
+
+/* owner sign-in (Supabase deployments) */
+$('signin').addEventListener('click',()=>$('signinDlg').showModal());
+$('signinCancel').addEventListener('click',()=>$('signinDlg').close());
+$('signinForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=$('signinEmail').value.trim();if(!email||!store||!store.sb)return;
+ const r=await store.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
+ $('signinMsg').textContent=r.error?'That address could not get a link. Check it and try again.':'Check your email for a sign-in link.';
+});
+$('signout').addEventListener('click',async()=>{if(store&&store.sb){await store.sb.auth.signOut();location.reload()}});
+
+/* boot */
+(async()=>{
+ const cached=cacheGet();if(cached){data=norm(cached);paint()}
+ try{const r=await fetch('content.json',{cache:'no-cache'});if(r.ok){seed=norm(await r.json());if(!cached){data=seed;paint()}}}catch(e){}
+ await connect();
+})();
+
+/* PWA: offline + install */
+try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}) }catch(e){}
+let deferred=null;const ib=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.classList.add('show')});
+ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;ib.classList.remove('show')});
+addEventListener('appinstalled',()=>ib.classList.remove('show'));
+}
+</script>
+</body>
+</html>

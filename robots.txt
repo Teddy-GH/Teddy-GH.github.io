@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teddy-gh.github.io/sitemap.xml

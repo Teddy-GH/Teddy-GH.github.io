@@ -1,0 +1,305 @@
+{
+ "projects": [
+  {
+   "id": "agent-tool-layer-for-a-global-travel-gro",
+   "order": 10,
+   "fig": "10–15",
+   "cap": "enterprise APIs turned into tools AI agents can call",
+   "title": "Agent tool layer for a global travel group",
+   "meta": "Internova Travel Group, 2026 to now",
+   "body": "Internova is a New York based family of travel brands with a worldwide network of travel advisors. AI agents need live travel data, but they should never hold raw API keys or see more than one customer's data.",
+   "points": [
+    "Exposed travel provider and AI model APIs as Model Context Protocol (MCP) tools through a shared Azure API Management gateway.",
+    "Put sign-in, rate limits, tenant rules and audit logging in the gateway, so every agent call is governed the same way."
+   ],
+   "tags": [
+    "MCP",
+    "Azure API Management",
+    "Python",
+    "FastAPI",
+    "Agentic AI"
+   ]
+  },
+  {
+   "id": "multi-tenant-ai-travel-booking-platform",
+   "order": 20,
+   "fig": "Many tenants",
+   "cap": "on one platform, each with its own data and single sign-on",
+   "title": "Multi-tenant AI travel booking platform",
+   "meta": "Internova Travel Group, 2026 to now",
+   "body": "I lead the architecture of an AI booking platform for corporate travel clients, where each company gets isolated data, its own sign-in and an assistant that can search and act on real bookings.",
+   "points": [
+    "Designed the core on FastAPI, PostgreSQL with schema-per-tenant isolation, Redis and Azure Service Bus.",
+    "Set up Microsoft Entra ID single sign-on for every client company.",
+    "Built RAG pipelines, streaming chat in Next.js and tool-calling workflows across Anthropic, OpenAI and Azure OpenAI models."
+   ],
+   "tags": [
+    "FastAPI",
+    "PostgreSQL",
+    "Microsoft Entra ID",
+    "RAG",
+    "Next.js"
+   ]
+  },
+  {
+   "id": "recognition-saas-for-engage2excel",
+   "order": 30,
+   "fig": "+20%",
+   "cap": "revenue and customer satisfaction, at 98% uptime",
+   "title": "Recognition SaaS for Engage2Excel",
+   "meta": "Excellerent Solutions, client project, 2023 to 2025",
+   "body": "I architected an end-to-end B2B employee recognition platform for a Canadian HR tech company, and led the engineering team that built it.",
+   "points": [
+    "Brought in test-driven development, which cut production bugs by 25%.",
+    "Built a Storybook component library that cut development time by 25%."
+   ],
+   "tags": [
+    "React",
+    ".NET Core",
+    "Storybook",
+    "TDD",
+    "Azure DevOps"
+   ]
+  },
+  {
+   "id": "my-company-s-first-progressive-web-app",
+   "order": 40,
+   "fig": "+30%",
+   "cap": "mobile user engagement after launch",
+   "title": "My company's first Progressive Web App",
+   "meta": "Excellerent Solutions, 2020 to 2025",
+   "body": "I shipped Excellerent's first PWA in Next.js: installable on a phone's home screen, fast on weak networks and usable offline. This portfolio is built the same way.",
+   "points": [
+    "Led delivery of the EPP enterprise platform for 10,000+ users and the Debias survey platform with React, Angular and .NET Core.",
+    "Set up Azure DevOps CI/CD on those projects, which cut deployment errors by 30%."
+   ],
+   "tags": [
+    "Next.js",
+    "PWA",
+    "Service workers",
+    "React"
+   ]
+  },
+  {
+   "id": "shegafre-and-evoucher",
+   "order": 50,
+   "fig": "2 platforms",
+   "cap": "for Ethiopian farmers, agribusinesses and lenders",
+   "title": "ShegaFre and eVoucher",
+   "meta": "Kifiya Financial Technologies, 2025 to 2026",
+   "body": "ShegaFre organizes the agricultural value chain for farmers, agribusinesses and buyers. eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans to farmers based on credit score.",
+   "points": [
+    "Led backend architecture on clean architecture with Java Spring Boot, and built the contract, farmer profile and user management modules.",
+    "Secured both platforms with Microsoft Identity and JWT, and set the team's unit testing standard."
+   ],
+   "tags": [
+    "Java Spring Boot",
+    "React 19",
+    "Microsoft Identity",
+    "Clean architecture"
+   ]
+  },
+  {
+   "id": "e-learning-and-campus-platform",
+   "order": 60,
+   "fig": "1M+ ETB",
+   "cap": "a month in revenue for the university",
+   "title": "E-learning and campus platform",
+   "meta": "Hawassa University, 2014 to 2016",
+   "body": "My first production system: e-learning and campus management for the whole university community, on web and mobile.",
+   "points": [
+    "Integrated the Koha library system into the digital library, cutting book procurement costs by 23% in the first quarter.",
+    "Built LabSys, a chemical inventory and lab management system for researchers and students."
+   ],
+   "tags": [
+    "React",
+    "React Native",
+    "Node.js"
+   ]
+  },
+  {
+   "id": "yenegwezna-an-ethiopian-road-trip-planne",
+   "order": 70,
+   "fig": "Side project",
+   "cap": "built end to end in my own time",
+   "title": "YeneGwezna, an Ethiopian road trip planner",
+   "meta": "Personal project",
+   "body": "A trip planner that plans Ethiopian road trips with an AI assistant, live routes and payments.",
+   "points": [
+    ".NET 9 microservices with domain-driven design, CQRS and an outbox processor.",
+    "GPT-4o answers streamed over server-sent events, with Amadeus travel data, Mapbox routing and Stripe payments."
+   ],
+   "tags": [
+    ".NET 9",
+    "GPT-4o",
+    "Mapbox",
+    "React",
+    "Tailwind CSS"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "id": "senior-ai-fullstack-engineer-internova-t",
+   "order": 10,
+   "title": "Senior AI/Fullstack Engineer",
+   "org": "Internova Travel Group, contract, remote",
+   "periods": [
+    "2026-05 to now"
+   ],
+   "note": "Agent tool layer and multi-tenant AI travel booking platform."
+  },
+  {
+   "id": "head-of-customer-experience-kifiya-finan",
+   "order": 20,
+   "title": "Head of Customer Experience",
+   "org": "Kifiya Financial Technologies",
+   "periods": [
+    "2026-03 to now"
+   ],
+   "note": "Lead product engineering for customer-facing platforms: design systems, micro-frontends, performance and observability, with Product, Design and SRE."
+  },
+  {
+   "id": "senior-software-engineer-kifiya-financia",
+   "order": 30,
+   "title": "Senior Software Engineer",
+   "org": "Kifiya Financial Technologies",
+   "periods": [
+    "2025-01 to 2026-03"
+   ],
+   "note": "ShegaFre and eVoucher platforms."
+  },
+  {
+   "id": "senior-software-engineer-and-team-lead-e",
+   "order": 40,
+   "title": "Senior Software Engineer and Team Lead",
+   "org": "Excellerent Solutions",
+   "periods": [
+    "2020-08 to 2025-07"
+   ],
+   "note": "SaaS, healthcare and research platforms for US and Canadian clients, including Engage2Excel and TeleTracking."
+  },
+  {
+   "id": "senior-software-engineer-contracts-setvi",
+   "order": 50,
+   "title": "Senior Software Engineer, contracts",
+   "org": "SETVI and Dusseauand",
+   "periods": [
+    "2022-08 to 2022-10",
+    "2023-05 to 2023-07"
+   ],
+   "note": "Campaign management with React and GraphQL; a survey platform on Next.js and Supabase."
+  },
+  {
+   "id": "software-development-engineer-moha-soft-",
+   "order": 60,
+   "title": "Software Development Engineer",
+   "org": "Moha Soft Drinks",
+   "periods": [
+    "2016-10 to 2020-08"
+   ],
+   "note": "Fleet management and fuel tracking in React, e-commerce in Node.js, Dynamics NAV ERP."
+  },
+  {
+   "id": "application-developer-hawassa-university",
+   "order": 70,
+   "title": "Application Developer",
+   "org": "Hawassa University",
+   "periods": [
+    "2014-11 to 2016-11"
+   ],
+   "note": "E-learning and campus platform, library and lab systems."
+  }
+ ],
+ "skills": [
+  {
+   "id": "agentic-ai-and-llms",
+   "order": 10,
+   "name": "Agentic AI and LLMs",
+   "items": [
+    "Model Context Protocol (MCP) servers and tool design",
+    "Agent orchestration and multi-agent systems",
+    "RAG pipelines",
+    "Prompt and evaluation design",
+    "Streaming AI interfaces",
+    "Anthropic, OpenAI and Azure OpenAI",
+    "LangChain"
+   ]
+  },
+  {
+   "id": "architecture",
+   "order": 20,
+   "name": "Architecture",
+   "items": [
+    "Multi-tenant SaaS",
+    "Schema-per-tenant PostgreSQL",
+    "Microservices and micro-frontends",
+    "Domain-driven design and CQRS",
+    "Microsoft Entra ID single sign-on",
+    "Redis and Azure Service Bus"
+   ]
+  },
+  {
+   "id": "full-stack",
+   "order": 30,
+   "name": "Full stack",
+   "items": [
+    "Python and FastAPI",
+    ".NET and C#",
+    "Java Spring Boot",
+    "Node.js, NestJS and GraphQL",
+    "React, Next.js and TypeScript",
+    "React Native and PWAs"
+   ]
+  },
+  {
+   "id": "cloud-and-delivery",
+   "order": 40,
+   "name": "Cloud and delivery",
+   "items": [
+    "Microsoft Azure and API Management",
+    "AWS Lambda and Terraform",
+    "Docker",
+    "CI/CD with Azure DevOps, GitHub Actions and GitLab",
+    "TDD with Jest, RTL and xUnit"
+   ]
+  },
+  {
+   "id": "leadership",
+   "order": 50,
+   "name": "Leadership",
+   "items": [
+    "Head of Customer Experience at a fintech",
+    "Team lead across client engagements",
+    "Design reviews for rules engines and AI output safety",
+    "Testing and CI/CD standards that stick"
+   ]
+  }
+ ],
+ "principles": [
+  {
+   "id": "rules-live-in-the-gateway-not-the-prompt",
+   "order": 10,
+   "title": "Rules live in the gateway, not the prompt",
+   "text": "Sign-in, rate limits, tenant rules and audit logs belong in infrastructure, so every agent call is governed the same way and a clever prompt can't talk its way past them."
+  },
+  {
+   "id": "one-customer-never-sees-another-s-data",
+   "order": 20,
+   "title": "One customer never sees another's data",
+   "text": "On multi-tenant platforms I design isolation into the database, the sign-in and the AI layer, and test it, including what the model can reach."
+  },
+  {
+   "id": "tests-come-first-then-speed",
+   "order": 30,
+   "title": "Tests come first, then speed",
+   "text": "Test-driven development and CI/CD are how my teams ship often without breaking what customers rely on."
+  },
+  {
+   "id": "judge-the-work-by-what-it-changed",
+   "order": 40,
+   "title": "Judge the work by what it changed",
+   "text": "Revenue, engagement, cost and bugs in production are the measures I report, not lines of code or tickets closed."
+  }
+ ]
+}
