@@ -301,5 +301,42 @@
    "title": "Judge the work by what it changed",
    "text": "Revenue, engagement, cost and bugs in production are the measures I report, not lines of code or tickets closed."
   }
+ ],
+ "extras": [
+  {
+   "id": "education",
+   "order": 10,
+   "title": "Education",
+   "text": "BSc in Information Science, Jimma University, 2008 to 2010",
+   "items": []
+  },
+  {
+   "id": "recognition",
+   "order": 20,
+   "title": "Recognition",
+   "text": "Client Certificate of Recognition for the Debias survey platform, 2022. Certificate of Recognition for a digital advertising board, 2018. Employee of the Month at Hawassa University, 2015.",
+   "items": []
+  },
+  {
+   "id": "certifications",
+   "order": 30,
+   "title": "Certifications",
+   "text": "",
+   "items": [
+    "GitHub Copilot for System-Level Development, LinkedIn, Dec 2026",
+    "Software Development Life Cycle (SDLC), LinkedIn, Dec 2026",
+    "Kifiya AI Mastery Training Program (KAIM), 10 Academy, Sep 2025",
+    "JavaScript and Node.js certificate, HackerRank, Apr 2023",
+    "React (Basic) certificate, HackerRank, Apr 2023",
+    "Triplebyte Certified, Triplebyte, Nov 2022, renewed Apr 2023"
+   ]
+  },
+  {
+   "id": "languages",
+   "order": 40,
+   "title": "Languages",
+   "text": "English, full professional. Amharic, native.",
+   "items": []
+  }
  ]
 }

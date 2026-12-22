@@ -4,7 +4,7 @@ A responsive portfolio web app. Visitors read it; the owner signs in to add, edi
 
 ## Files
 - `index.html` — the app: styles, rendering and the editor; content is also prerendered so the page reads without JavaScript
-- `content.json` — starter content (projects, roles, skills, principles)
+- `content.json` — starter content (projects, roles, skills, principles, and the extras boxes: education, recognition, certifications, languages)
 - `config.js` — your Supabase URL and anon key (empty means read-only from `content.json`)
 - `supabase/schema.sql`, `supabase/seed.sql` — database table, access rules and starter rows
 - `prerender.js` — refreshes the no-JavaScript copy inside `index.html` from `content.json`
@@ -19,6 +19,8 @@ A responsive portfolio web app. Visitors read it; the owner signs in to add, edi
 3. Authentication > Sign In / Providers: keep Email on and turn off "Allow new users to sign up". Then Authentication > Users > Add user with your email, and add your site's address under URL Configuration > Redirect URLs.
 4. Project Settings > API: copy the project URL and the anon public key into `config.js`. The anon key is meant to be public; the access rules protect your data.
 5. On the site, press "Owner sign-in" in the footer, open the emailed link, then press "Edit site". If the database is empty, press "Copy starter content in" once (or run `supabase/seed.sql`).
+
+Editable sections: Selected work (projects), How I work (principles), Experience (roles), What I bring (skill groups) and the boxes under it (education, recognition, certifications, languages, or any new box you add). The hero and contact text are fixed in `index.html`.
 
 In edit mode every item has Edit, Move up, Move down and Delete; each section has an Add button. A delete can be undone from the message that appears for a few seconds.
 Dates for roles are written one period per line, like `2020-08 to 2025-07` or `2026-05 to now`.
