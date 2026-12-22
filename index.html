@@ -9,6 +9,7 @@
 <meta name="description" content="Tewodros (Teddy) Girma, Senior AI/Fullstack Engineer with 13+ years shipping production software. I turn enterprise APIs into governed tools for AI agents and build the full-stack products around them.">
 <meta name="theme-color" content="#e7e4df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<script>try{const t=localStorage.getItem('tg-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=t==='dark'?'#171513':'#e7e4df'})}}catch(e){}</script>
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Tewodros (Teddy) Girma, Senior AI/Fullstack Engineer">
 <meta property="og:description" content="AI agents are only as good as the tools they call. I build those tools.">
@@ -60,6 +61,10 @@ nav a:hover{background:var(--panel)}
 .skip:focus{top:12px}
 button,.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn.primary{background:var(--brick);border-color:var(--brick);color:#fff}
+#theme{padding:8px;width:44px;justify-content:center;border-width:1px;border-color:var(--line)}
+#theme:hover{border-color:var(--ink)}
+#theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#theme .sun{display:none}:root[data-mode=dark] #theme .sun{display:block}:root[data-mode=dark] #theme .moon{display:none}
 #install{display:none;border-color:var(--brick);color:var(--brick);padding:8px 14px}
 #install.show{display:inline-flex}
 
@@ -197,6 +202,7 @@ dialog textarea{resize:vertical}
   <nav aria-label="Sections">
    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="cv.html">CV</a>
   </nav>
+  <button id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <button id="install" type="button">Install app</button>
   <button id="editToggle" type="button" aria-pressed="false" hidden>Edit site</button>
  </div>
@@ -446,6 +452,26 @@ dialog textarea{resize:vertical}
  <div class="dlg-actions"><button type="button" id="signinCancel">Close</button><button type="submit" class="primary">Email me a link</button></div>
 </form></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
+<script>
+/* theme: follows the system until you pick one; the choice is remembered */
+(()=>{
+ const root=document.documentElement,btn=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+ const metas=document.querySelectorAll('meta[name=theme-color]');
+ const apply=()=>{
+  const chosen=root.dataset.theme,mode=chosen||(mq.matches?'dark':'light');
+  root.dataset.mode=mode;
+  const next=mode==='dark'?'light':'dark',label='Switch to '+next+' theme';
+  btn.setAttribute('aria-label',label);btn.title=label;
+  metas.forEach((m,i)=>{m.content=chosen?(mode==='dark'?'#171513':'#e7e4df'):(i?'#171513':'#e7e4df')});
+ };
+ btn.addEventListener('click',()=>{
+  const next=root.dataset.mode==='dark'?'light':'dark';
+  root.dataset.theme=next;try{localStorage.setItem('tg-theme',next)}catch(e){}apply();
+ });
+ mq.addEventListener('change',apply);
+ apply();
+})();
+</script>
 <script src="config.js"></script>
 <script>
 {
