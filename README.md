@@ -15,7 +15,7 @@ A responsive portfolio web app. Visitors read it; the owner signs in to add, edi
 
 ## Editing on the live site
 1. Create a free project at supabase.com (your account).
-2. In its SQL editor, run `supabase/schema.sql` after putting your sign-in email in the two places marked. Only that address can change content; everyone can read it.
+2. In its SQL editor, run `supabase/schema.sql`. It already allows only teddygirma20@gmail.com to change content; everyone can read it.
 3. Authentication > Sign In / Providers: keep Email on and turn off "Allow new users to sign up". Then Authentication > Users > Add user with your email, and add your site's address under URL Configuration > Redirect URLs.
 4. Project Settings > API: copy the project URL and the anon public key into `config.js`. The anon key is meant to be public; the access rules protect your data.
 5. On the site, press "Owner sign-in" in the footer, open the emailed link, then press "Edit site". If the database is empty, press "Copy starter content in" once (or run `supabase/seed.sql`).

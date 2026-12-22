@@ -1,5 +1,5 @@
 // Offline support: cache the app shell, keep Google Fonts fresh when online.
-const VERSION = 'tg-portfolio-v5';
+const VERSION = 'tg-portfolio-v10';
 const SHELL = ['./', './index.html', './cv.html', './manifest.webmanifest', './content.json', './config.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 

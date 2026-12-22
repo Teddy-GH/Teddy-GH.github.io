@@ -1,5 +1,5 @@
 -- Run once in the Supabase SQL editor of your own project.
--- Replace YOUR_EMAIL@example.com with the address you sign in with. Only that address can change content.
+-- Only teddygirma20@gmail.com can change content; change it here if you sign in with another address.
 create table if not exists public.content (
   id text not null,
   collection text not null check (collection in ('projects','roles','skills','principles')),
@@ -14,5 +14,5 @@ create policy "anyone can read" on public.content for select using (true);
 
 drop policy if exists "owner can write" on public.content;
 create policy "owner can write" on public.content for all
-  using ((auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com')
-  with check ((auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com');
+  using ((auth.jwt() ->> 'email') = 'teddygirma20@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'teddygirma20@gmail.com');
