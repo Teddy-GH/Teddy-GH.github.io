@@ -157,7 +157,7 @@ footer .band{padding-block:24px}
   </div>
   <div class="stats" aria-label="At a glance">
    <div><b id="statCases">7</b><span>case studies</span></div>
-   <div><b id="statRepos">70+</b><span>public repositories</span></div>
+   <div><b id="statRepos">20</b><span>projects on GitHub</span></div>
    <div><b>13+</b><span>years shipping</span></div>
   </div>
  </div>
@@ -274,7 +274,7 @@ footer .band{padding-block:24px}
   <div class="gh-head">
    <div>
     <h2 id="gh-title">From my GitHub</h2>
-    <p class="lede">Public repositories, newest first. Highlights are the AI and production-style projects.</p>
+    <p class="lede">A selection of my public repositories: AI agents, machine learning and full products. Highlights are the AI work.</p>
    </div>
    <a class="btn" href="https://github.com/Teddy-GH" rel="noopener" target="_blank">github.com/Teddy-GH</a>
   </div>
@@ -361,7 +361,11 @@ const loadStudies=async()=>{
 loadStudies();
 
 /* GitHub repositories, read live from GitHub's public API */
-const USER='Teddy-GH',SKIP=new Set(['teddy-gh.github.io']);
+const USER='Teddy-GH';
+/* Only these repositories are shown, in this order. Add a name here to show another one. */
+const KEEP=['wanderlust-ai','multi-agent-travel-booking','travel-planner-ai','nextjs-travel-guide-ai','travel-planner-api','guzo-app',
+ 'Intelligent-Complaint-Analysis-for-Financial-Services','Credit-Scoring-Model-','Fraud-Detection','fraud-detection-with-clean','TimeSeries-Portfolio-Optimization','Shippinga-Data-Product',
+ 'true-key','digital-agri-platform','e-voucher-web-app','inventory-management-saas','ethio-rent-hub','property-mgmt-api-uv','crm','Microservice-RabbitMQ'].map(n=>n.toLowerCase());
 const LANG={Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#3178c6','C#':'#178600',Java:'#b07219','Jupyter Notebook':'#DA5B0B',HTML:'#e34c26',CSS:'#563d7c',Go:'#00ADD8',Dart:'#00B4AB',PHP:'#4F5D95',Kotlin:'#A97BFF',Shell:'#89e051',Vue:'#41b883'};
 const AI=/(^|[-_ ])(ai|ml|llm|agent|agents|rag|gpt|mcp|fraud|detection|forecast|timeseries|portfolio-optimization|planner|nlp|vision)([-_ ]|$)/i;
 const nice=n=>n.replace(/[-_]+/g,' ').replace(/\b(ai|api|crm|ml|llm|rag|mcp|ui|fe|be)\b/gi,m=>m.toUpperCase()).replace(/\bmgmt\b/gi,'management').replace(/(^|\s)\S/g,m=>m.toUpperCase()).replace(/\bNextjs\b/,'Next.js');
@@ -372,15 +376,15 @@ const cacheGet=k=>{try{const v=JSON.parse(localStorage.getItem(k));if(v&&Date.no
 const cacheSet=(k,d)=>{try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
 
 const fetchRepos=async()=>{
- const c=cacheGet('tg-gh-repos');if(c)return c;
+ const c=cacheGet('tg-gh-repos-v2');if(c)return c;
  const out=[];
  for(let page=1;page<=3;page++){
   const r=await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}&sort=pushed`,{headers:{Accept:'application/vnd.github+json'}});
   if(!r.ok)throw new Error(r.status);
   const batch=await r.json();out.push(...batch);if(batch.length<100)break;
  }
- const slim=out.filter(r=>!r.fork&&!r.archived&&!SKIP.has(r.name.toLowerCase())).map(r=>({name:r.name,url:r.html_url,desc:r.description||'',lang:r.language||'',stars:r.stargazers_count,pushed:r.pushed_at,home:r.homepage||'',topics:r.topics||[],branch:r.default_branch||'main'}));
- cacheSet('tg-gh-repos',slim);return slim;
+ const slim=out.filter(r=>!r.fork&&KEEP.includes(r.name.toLowerCase())).sort((a,b)=>KEEP.indexOf(a.name.toLowerCase())-KEEP.indexOf(b.name.toLowerCase())).map(r=>({name:r.name,url:r.html_url,desc:(r.description||'').replace(/\s*·\s*Built with \w+\s*$/i,''),lang:r.language||'',stars:r.stargazers_count,pushed:r.pushed_at,home:r.homepage||'',topics:r.topics||[],branch:r.default_branch||'main'}));
+ cacheSet('tg-gh-repos-v2',slim);return slim;
 };
 
 /* a short summary from the README for highlighted repos that have no description */
@@ -433,10 +437,10 @@ $('moreBtn').addEventListener('click',()=>{shown+=PAGE;draw()});
  try{
   const repos=await fetchRepos();
   repos.forEach(r=>{r.feat=AI.test(r.name)||AI.test(r.desc)||!!r.home});
-  all=[...repos.filter(r=>r.feat),...repos.filter(r=>!r.feat)];
+  all=repos;
   $('statRepos').textContent=all.length;
   drawLangs();draw();
-  const need=all.filter(r=>r.feat&&!r.desc).slice(0,8);
+  const need=all.filter(r=>!r.desc);
   await Promise.all(need.map(async r=>{r.desc=await readmeLine(r)}));
   if(need.some(r=>r.desc))draw();
  }catch(e){
