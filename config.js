@@ -1,3 +1,3 @@
-// Leave both empty to run without a backend (or inside the claude.ai preview).
-// For your own deployment, paste your Supabase project URL and anon (public) key here.
-window.SITE_CONFIG={supabaseUrl:'',supabaseAnonKey:''};
+// Supabase project for live editing. The publishable key is meant to be public;
+// the database's access rules (supabase/schema.sql) decide who can change content.
+window.SITE_CONFIG={supabaseUrl:'https://cmjxchrbfskrblrjlite.supabase.co',supabaseAnonKey:'sb_publishable_CWXyBPApCI6VJBQmLIPSnw_0t5nXJQB'};
