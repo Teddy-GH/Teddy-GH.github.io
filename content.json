@@ -83,20 +83,23 @@
   {
    "id": "shegafre-and-evoucher",
    "order": 50,
-   "fig": "2 platforms",
-   "cap": "for Ethiopian farmers, agribusinesses and lenders",
-   "title": "ShegaFre and eVoucher",
-   "meta": "Kifiya Financial Technology, 2025 to 2026",
-   "body": "ShegaFre organizes the agricultural value chain for farmers, agribusinesses and buyers. eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans to farmers based on credit score.",
+   "fig": "4 platforms",
+   "cap": "for Ethiopian farmers, agribusinesses, lenders and insurers",
+   "title": "ShegaFre, eVoucher, AgriVa and Insurance",
+   "meta": "Kifiya Financial Technology, 2025 to now",
+   "body": "Four platforms for Ethiopian agriculture. ShegaFre organizes the value chain for farmers, agribusinesses and buyers. eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans to farmers based on credit score. AgriVa is shared infrastructure that connects smallholder farmer households to finance, insurance, inputs, mechanization, warehousing and markets through one reusable profile per household, with an NFC card that works as offline identity and payment at agro-dealers and aggregation points. The fourth is an insurance platform.",
    "points": [
-    "Led backend architecture on clean architecture with Java Spring Boot, and built the contract, farmer profile and user management modules.",
-    "Secured both platforms with Microsoft Identity and JWT, and set the team's unit testing standard."
+    "Led backend architecture for ShegaFre on clean architecture with Java Spring Boot, and built the contract, farmer profile and user management modules.",
+    "Secured ShegaFre and eVoucher with Microsoft Identity and JWT, and set the team's unit testing standard.",
+    "Work as a fullstack engineer on AgriVa, the rails that banks, insurers, agro-dealers and off-takers plug into as partners, used by cooperatives, field agents and farmer households."
    ],
    "tags": [
     "Java Spring Boot",
     "React 19",
     "Microsoft Identity",
-    "Clean architecture"
+    "Clean architecture",
+    "NFC",
+    "Offline-first"
    ]
   },
   {
