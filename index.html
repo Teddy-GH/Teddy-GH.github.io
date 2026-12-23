@@ -885,6 +885,9 @@ addEventListener('appinstalled',()=>ib.classList.remove('show'));
  const scan=()=>document.querySelectorAll(SEL).forEach(el=>{if(el.classList.contains('rv'))return;const r=el.getBoundingClientRect();el.classList.add('rv');if(r.top<innerHeight)el.classList.add('in');else io.observe(el)});
  document.documentElement.classList.add('rv-on');scan();
  let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,50)}).observe(document.querySelector('main'),{childList:true,subtree:true});
+ /* also reveal on scroll, so a quick jump or a fast scroll never leaves a card hidden */
+ let raf=0;const sweep=()=>{raf=0;document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.95){el.classList.add('in');io.unobserve(el)}})};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(sweep)},{passive:true});addEventListener('hashchange',()=>setTimeout(sweep,400));
 })();
 </script>
 </body>
