@@ -147,6 +147,15 @@ body.editing .hurry{display:none}
 .clock{display:block;font-size:14px;color:var(--soft);font-weight:400;margin-top:2px}
 .clock [lang=am]{font-family:"Noto Sans Ethiopic",sans-serif}
 
+.open{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:22px;padding:7px 14px 7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:15px;text-decoration:none;color:var(--soft)}
+.open:hover{border-color:var(--ink)}
+.open b{color:var(--ink);font-weight:700}
+.pulse{position:relative;width:10px;height:10px;border-radius:50%;background:#2f9e5b}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #2f9e5b;opacity:0;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse::after{animation:none}}
+@media print{.open{display:none}}
+
 /* skills */
 .skills{background:var(--dark);color:var(--on-dark)}
 .skills .lede{color:#b3aca3}
@@ -253,6 +262,7 @@ dialog textarea{resize:vertical}
 <section class="band hero" aria-labelledby="hero-title">
  <div class="wrap">
   <div>
+   <a class="open" href="#contact"><span class="pulse" aria-hidden="true"></span><b>Open to new roles</b><span>Senior AI engineering and engineering management</span></a>
    <h1 id="hero-title">AI agents are only as good as the tools they call. I build those tools.</h1>
    <p class="who">I'm Tewodros (Teddy) Girma, a Senior AI/Fullstack Engineer with 13+ years of shipping production software. I turn enterprise APIs into safe, governed tools for AI agents, and build the full-stack products around them.</p>
    <p class="now">Today I build agent tooling for Internova Travel Group and lead customer experience engineering at Kifiya Financial Technology.</p>
