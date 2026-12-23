@@ -1,0 +1,15 @@
+// Fills <!--pre:studies--> in projects.html from content.json, so the page reads without JavaScript.
+// Usage: node prerender-projects.js projects.html content.json
+const fs=require('fs');
+const [htmlPath='projects.html',dataPath='content.json']=process.argv.slice(2);
+let html=fs.readFileSync(htmlPath,'utf8');
+const a=html.indexOf('/* case studies: render:start */'),b=html.indexOf('/* render:end */',a);
+if(a<0||b<0)throw new Error('render block not found');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {renderStudies,renderJump}=new Function('esc',html.slice(a,b)+';return {renderStudies,renderJump};')(esc);
+const list=[...JSON.parse(fs.readFileSync(dataPath,'utf8')).projects].sort((x,y)=>(x.order??0)-(y.order??0));
+html=html.replace(/<!--pre:studies-->[\s\S]*?<!--\/pre-->/,()=>`<!--pre:studies-->${renderStudies(list)}<!--/pre-->`);
+html=html.replace(/<ul class="jump" id="jump" aria-label="Jump to a case study">[\s\S]*?<\/ul>/,()=>`<ul class="jump" id="jump" aria-label="Jump to a case study">${renderJump(list)}</ul>`);
+html=html.replace(/<b id="statCases">\d+<\/b>/,`<b id="statCases">${list.length}</b>`);
+fs.writeFileSync(htmlPath,html);
+console.log('prerendered',list.length,'case studies');

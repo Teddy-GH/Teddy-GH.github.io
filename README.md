@@ -50,3 +50,6 @@ Without Supabase settings in `config.js`, the public site is read-only and shows
 - Contact links (LinkedIn, email, GitHub) are in the hero, the contact section and `cv.html`.
 - `cv.html` is static; update it by hand when your roles change.
 - After deploying, run the prerender once more so search engines and link previews see your latest content.
+
+## Projects page
+`projects.html` shows every case study in detail (read from the same database as the home page, or `content.json`) and your public GitHub repositories, read live from GitHub's API and cached for an hour in the visitor's browser. Repositories whose name or description mentions AI, agents, RAG, fraud detection or forecasting, or that have a live demo link, are shown first as highlights. To change the no-JavaScript copy of the case studies, run `node prerender-projects.js projects.html content.json`.

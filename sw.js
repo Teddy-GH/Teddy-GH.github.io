@@ -1,6 +1,6 @@
 // Offline support: cache the app shell, keep Google Fonts fresh when online.
-const VERSION = 'tg-portfolio-v14';
-const SHELL = ['./', './index.html', './cv.html', './manifest.webmanifest', './content.json', './config.js',
+const VERSION = 'tg-portfolio-v15';
+const SHELL = ['./', './index.html', './cv.html', './projects.html', './manifest.webmanifest', './content.json', './config.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

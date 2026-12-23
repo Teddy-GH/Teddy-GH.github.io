@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Tewodros Girma</title>
+<meta name="description" content="Projects by Tewodros Girma, Senior AI/Fullstack Engineer: production case studies in agentic AI, travel, fintech and agriculture, plus open source work on GitHub.">
+<meta name="theme-color" content="#e7e4df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<script>try{const t=localStorage.getItem('tg-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=t==='dark'?'#171513':'#e7e4df'})}}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects · Tewodros Girma">
+<meta property="og:description" content="Production case studies and open source work by a Senior AI/Fullstack Engineer.">
+<meta property="og:image" content="https://teddy-gh.github.io/icons/og.png">
+<meta property="og:url" content="https://teddy-gh.github.io/projects.html">
+<link rel="canonical" href="https://teddy-gh.github.io/projects.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#000,#ede9e3);--soft:light-dark(#4a4540,#b3aca3);
+--panel:light-dark(#fff,#221f1c);--line:light-dark(#c9c4bc,#3a3531);--brick:light-dark(#c8371e,#ec5a3e);
+--tint:light-dark(#f6e3dd,#2c1b16);--dark:light-dark(#000,#0e0d0c);--on-dark:#ede9e3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px;font-weight:700;line-height:1.2}
+p{margin:0}
+.lede{color:var(--soft);max-width:62ch;margin-top:14px}
+.skip{position:absolute;left:16px;top:-60px;z-index:9;background:var(--brick);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{top:12px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.mark{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mark i{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--brick);color:#fff;font-style:normal;font-size:14px;border-radius:7px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{text-decoration:none;padding:10px 10px;font-weight:500;font-size:16px;white-space:nowrap;border-radius:6px}
+nav a:hover{background:var(--panel)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+button,.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--brick);border-color:var(--brick);color:#fff}
+#theme{padding:8px;width:44px;justify-content:center;border-width:1px;border-color:var(--line)}
+#theme:hover{border-color:var(--ink)}
+#theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#theme .sun{display:none}:root[data-mode=dark] #theme .sun{display:block}:root[data-mode=dark] #theme .moon{display:none}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.intro h1{font-size:clamp(44px,7vw,88px);letter-spacing:-.03em;line-height:.95}
+.intro h1 span{color:var(--brick)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--panel)}
+.stats div{padding:18px 16px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:-.02em}
+.stats span{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.jump a{display:inline-block;text-decoration:none;font-size:15px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.jump a:hover{border-color:var(--ink)}
+
+/* case studies */
+.cases{background:var(--panel)}
+.study{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(18px,4vw,56px);padding-block:clamp(30px,4vw,48px);border-top:1px solid var(--line)}
+.study:first-of-type{margin-top:32px}
+.study .num{font-size:14px;color:var(--soft);letter-spacing:.08em}
+.study .fig{font-size:clamp(44px,5.4vw,72px);font-weight:800;line-height:.95;letter-spacing:-.03em;color:var(--brick);margin-top:8px}
+.study .cap{font-size:16px;color:var(--soft);margin-top:10px;max-width:24ch}
+.study h3{font-size:clamp(24px,2.6vw,30px)}
+.study .meta{font-size:15px;color:var(--soft);margin-top:6px}
+.study h4{margin:22px 0 6px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brick)}
+.study .body{max-width:70ch}
+.study ul.points{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:70ch}
+.study ul.points li{position:relative;padding-left:22px}
+.study ul.points li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--brick)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.tags li{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+
+/* github */
+.gh-head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.search{flex:1 1 240px;max-width:360px;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.search:focus{border-color:var(--ink);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
+.repo{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.repo:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 10px 24px rgb(0 0 0/.08)}
+.repo.feat{border:2px solid var(--brick);background:linear-gradient(180deg,var(--tint),var(--panel) 60%)}
+.repo .badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brick)}
+.repo h3{font-size:20px}
+.repo h3 a{text-decoration:none}
+.repo h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.repo .slug{font-size:13px;color:var(--soft)}
+.repo .desc{color:var(--soft);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.repo .foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:auto;padding-top:8px;font-size:14px;color:var(--soft)}
+.repo .lang{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.repo .lang i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.repo .demo{position:relative;z-index:1;font-weight:700;color:var(--brick)}
+.repo .topics{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.repo .topics li{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.skel{height:180px;border-radius:12px;background:linear-gradient(90deg,var(--panel),var(--bg),var(--panel));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.more{display:flex;justify-content:center;margin-top:28px}
+.note{margin-top:18px;color:var(--soft);font-size:15px}
+
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .band{padding-block:24px}
+
+@media(max-width:900px){
+ .intro .wrap,.study{grid-template-columns:minmax(0,1fr)}
+ .study .cap{max-width:none}
+}
+@media(max-width:640px){
+ .stats{grid-template-columns:minmax(0,1fr)}
+ .stats div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.repo{transition:none}.repo:hover{transform:none}.skel{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#case-studies">Skip to projects</a>
+<header>
+ <div class="wrap">
+  <a class="mark" href="./" aria-label="Tewodros Girma, home"><i aria-hidden="true">TG</i>Teddy Girma</a>
+  <nav aria-label="Site">
+   <a href="./">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="./#experience">Experience</a><a href="./#contact">Contact</a><a href="cv.html">CV</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+ </div>
+</header>
+
+<main>
+<section class="band intro" aria-labelledby="pg-title">
+ <div class="wrap">
+  <div>
+   <h1 id="pg-title">Projects<span>.</span></h1>
+   <p class="lede">Production systems I've built for travel, fintech, agriculture, HR tech and education, each with the result it delivered. Below them is my open source and side-project work, straight from GitHub.</p>
+   <ul class="jump" id="jump" aria-label="Jump to a case study"><li><a href="#p-agent-tool-layer-for-a-global-travel-gro">Agent tool layer for a global travel group</a></li><li><a href="#p-multi-tenant-ai-travel-booking-platform">Multi-tenant AI travel booking platform</a></li><li><a href="#p-recognition-saas-for-engage2excel">Recognition SaaS for Engage2Excel</a></li><li><a href="#p-my-company-s-first-progressive-web-app">My company&#39;s first Progressive Web App</a></li><li><a href="#p-shegafre-and-evoucher">ShegaFre, eVoucher, AgriVa and Insurance</a></li><li><a href="#p-e-learning-and-campus-platform">E-learning and campus platform</a></li><li><a href="#p-yenegwezna-an-ethiopian-road-trip-planne">YeneGwezna, an Ethiopian road trip planner</a></li></ul>
+  </div>
+  <div class="stats" aria-label="At a glance">
+   <div><b id="statCases">7</b><span>case studies</span></div>
+   <div><b id="statRepos">70+</b><span>public repositories</span></div>
+   <div><b>13+</b><span>years shipping</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cases" id="case-studies" aria-labelledby="cs-title">
+ <div class="wrap">
+  <h2 id="cs-title">Case studies</h2>
+  <p class="lede">The brief, what I built and the stack, for each production system.</p>
+  <div id="studies"><!--pre:studies-->
+ <article class="study" id="p-agent-tool-layer-for-a-global-travel-gro">
+  <div>
+   <p class="num mono">01</p>
+   <p class="fig">10–15</p>
+   <p class="cap">enterprise APIs turned into tools AI agents can call</p>
+  </div>
+  <div>
+   <h3>Agent tool layer for a global travel group</h3>
+   <p class="meta">Internova Travel Group, 2026 to now</p>
+   <h4>The brief</h4><p class="body">Internova is a New York based family of travel brands with a worldwide network of travel advisors. AI agents need live travel data, but they should never hold raw API keys or see more than one customer&#39;s data.</p>
+   <h4>What I built</h4><ul class="points"><li>Exposed travel provider and AI model APIs as Model Context Protocol (MCP) tools through a shared Azure API Management gateway.</li><li>Put sign-in, rate limits, tenant rules and audit logging in the gateway, so every agent call is governed the same way.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>MCP</li><li>Azure API Management</li><li>Python</li><li>FastAPI</li><li>Agentic AI</li></ul>
+  </div>
+ </article>
+ <article class="study" id="p-multi-tenant-ai-travel-booking-platform">
+  <div>
+   <p class="num mono">02</p>
+   <p class="fig">Many tenants</p>
+   <p class="cap">on one platform, each with its own data and single sign-on</p>
+  </div>
+  <div>
+   <h3>Multi-tenant AI travel booking platform</h3>
+   <p class="meta">Internova Travel Group, 2026 to now</p>
+   <h4>The brief</h4><p class="body">I lead the architecture of an AI booking platform for corporate travel clients, where each company gets isolated data, its own sign-in and an assistant that can search and act on real bookings.</p>
+   <h4>What I built</h4><ul class="points"><li>Designed the core on FastAPI, PostgreSQL with schema-per-tenant isolation, Redis and Azure Service Bus.</li><li>Set up Microsoft Entra ID single sign-on for every client company.</li><li>Built RAG pipelines, streaming chat in Next.js and tool-calling workflows across Anthropic, OpenAI and Azure OpenAI models.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>FastAPI</li><li>PostgreSQL</li><li>Microsoft Entra ID</li><li>RAG</li><li>Next.js</li></ul>
+  </div>
+ </article>
+ <article class="study" id="p-recognition-saas-for-engage2excel">
+  <div>
+   <p class="num mono">03</p>
+   <p class="fig">+20%</p>
+   <p class="cap">revenue and customer satisfaction, at 98% uptime</p>
+  </div>
+  <div>
+   <h3>Recognition SaaS for Engage2Excel</h3>
+   <p class="meta">Excellerent Solutions, client project, 2023 to 2025</p>
+   <h4>The brief</h4><p class="body">I architected an end-to-end B2B employee recognition platform for a Canadian HR tech company, and led the engineering team that built it.</p>
+   <h4>What I built</h4><ul class="points"><li>Brought in test-driven development, which cut production bugs by 25%.</li><li>Built a Storybook component library that cut development time by 25%.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>React</li><li>.NET Core</li><li>Storybook</li><li>TDD</li><li>Azure DevOps</li></ul>
+  </div>
+ </article>
+ <article class="study" id="p-my-company-s-first-progressive-web-app">
+  <div>
+   <p class="num mono">04</p>
+   <p class="fig">+30%</p>
+   <p class="cap">mobile user engagement after launch</p>
+  </div>
+  <div>
+   <h3>My company&#39;s first Progressive Web App</h3>
+   <p class="meta">Excellerent Solutions, 2020 to 2025</p>
+   <h4>The brief</h4><p class="body">I shipped Excellerent&#39;s first PWA in Next.js: installable on a phone&#39;s home screen, fast on weak networks and usable offline. This portfolio is built the same way.</p>
+   <h4>What I built</h4><ul class="points"><li>Led delivery of the EPP enterprise platform for 10,000+ users and the Debias survey platform with React, Angular and .NET Core.</li><li>Set up Azure DevOps CI/CD on those projects, which cut deployment errors by 30%.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>Next.js</li><li>PWA</li><li>Service workers</li><li>React</li></ul>
+  </div>
+ </article>
+ <article class="study" id="p-shegafre-and-evoucher">
+  <div>
+   <p class="num mono">05</p>
+   <p class="fig">4 platforms</p>
+   <p class="cap">for Ethiopian farmers, agribusinesses, lenders and insurers</p>
+  </div>
+  <div>
+   <h3>ShegaFre, eVoucher, AgriVa and Insurance</h3>
+   <p class="meta">Kifiya Financial Technology, 2025 to now</p>
+   <h4>The brief</h4><p class="body">Four platforms for Ethiopian agriculture. ShegaFre organizes the value chain for farmers, agribusinesses and buyers. eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans to farmers based on credit score. AgriVa is shared infrastructure that connects smallholder farmer households to finance, insurance, inputs, mechanization, warehousing and markets through one reusable profile per household, with an NFC card that works as offline identity and payment at agro-dealers and aggregation points. The fourth is an insurance platform.</p>
+   <h4>What I built</h4><ul class="points"><li>Led backend architecture for ShegaFre on clean architecture with Java Spring Boot, and built the contract, farmer profile and user management modules.</li><li>Secured ShegaFre and eVoucher with Microsoft Identity and JWT, and set the team&#39;s unit testing standard.</li><li>Work as a fullstack engineer on AgriVa, the rails that banks, insurers, agro-dealers and off-takers plug into as partners, used by cooperatives, field agents and farmer households.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>Java Spring Boot</li><li>React 19</li><li>Microsoft Identity</li><li>Clean architecture</li><li>NFC</li><li>Offline-first</li></ul>
+  </div>
+ </article>
+ <article class="study" id="p-e-learning-and-campus-platform">
+  <div>
+   <p class="num mono">06</p>
+   <p class="fig">1M+ ETB</p>
+   <p class="cap">a month in revenue for the university</p>
+  </div>
+  <div>
+   <h3>E-learning and campus platform</h3>
+   <p class="meta">Hawassa University, 2013 to 2016</p>
+   <h4>The brief</h4><p class="body">My first production system: e-learning and campus management for the whole university community, on web and mobile.</p>
+   <h4>What I built</h4><ul class="points"><li>Integrated the Koha library system into the digital library, cutting book procurement costs by 23% in the first quarter.</li><li>Built LabSys, a chemical inventory and lab management system for researchers and students.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>React</li><li>React Native</li><li>Node.js</li></ul>
+  </div>
+ </article>
+ <article class="study" id="p-yenegwezna-an-ethiopian-road-trip-planne">
+  <div>
+   <p class="num mono">07</p>
+   <p class="fig">Side project</p>
+   <p class="cap">built end to end in my own time</p>
+  </div>
+  <div>
+   <h3>YeneGwezna, an Ethiopian road trip planner</h3>
+   <p class="meta">Personal project</p>
+   <h4>The brief</h4><p class="body">A trip planner that plans Ethiopian road trips with an AI assistant, live routes and payments.</p>
+   <h4>What I built</h4><ul class="points"><li>.NET 9 microservices with domain-driven design, CQRS and an outbox processor.</li><li>GPT-4o answers streamed over server-sent events, with Amadeus travel data, Mapbox routing and Stripe payments.</li></ul>
+   <ul class="tags" aria-label="Stack"><li>.NET 9</li><li>GPT-4o</li><li>Mapbox</li><li>React</li><li>Tailwind CSS</li></ul>
+  </div>
+ </article><!--/pre--></div>
+ </div>
+</section>
+
+<section class="band" id="github" aria-labelledby="gh-title">
+ <div class="wrap">
+  <div class="gh-head">
+   <div>
+    <h2 id="gh-title">From my GitHub</h2>
+    <p class="lede">Public repositories, newest first. Highlights are the AI and production-style projects.</p>
+   </div>
+   <a class="btn" href="https://github.com/Teddy-GH" rel="noopener" target="_blank">github.com/Teddy-GH</a>
+  </div>
+  <div class="tools">
+   <label class="sr" for="q" style="position:absolute;left:-9999px">Search repositories</label>
+   <input id="q" class="search" type="search" placeholder="Search repositories" autocomplete="off">
+   <div class="chips" id="langs" role="group" aria-label="Filter by language"></div>
+  </div>
+  <div class="grid" id="repos" aria-live="polite">
+   <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+  <div class="more"><button type="button" id="moreBtn" hidden>Show more</button></div>
+  <p class="note" id="ghNote" hidden></p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="band"><div class="wrap">
+  <span>Tewodros Girma, ቴዎድሮስ ግርማ</span>
+  <span><a href="./">Back to the portfolio</a></span>
+ </div></div>
+</footer>
+
+<script>
+/* theme: same behaviour as the home page */
+(()=>{
+ const root=document.documentElement,btn=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+ const metas=document.querySelectorAll('meta[name=theme-color]');
+ const apply=()=>{
+  const chosen=root.dataset.theme,mode=chosen||(mq.matches?'dark':'light');
+  root.dataset.mode=mode;
+  const next=mode==='dark'?'light':'dark',label='Switch to '+next+' theme';
+  btn.setAttribute('aria-label',label);btn.title=label;
+  metas.forEach((m,i)=>{m.content=chosen?(mode==='dark'?'#171513':'#e7e4df'):(i?'#171513':'#e7e4df')});
+ };
+ btn.addEventListener('click',()=>{const next=root.dataset.mode==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('tg-theme',next)}catch(e){}apply()});
+ mq.addEventListener('change',apply);apply();
+})();
+</script>
+<script src="config.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* case studies: render:start */
+const renderStudies=list=>list.map((c,i)=>`
+ <article class="study" id="p-${esc(c.id)}">
+  <div>
+   <p class="num mono">${String(i+1).padStart(2,'0')}</p>
+   <p class="fig">${esc(c.fig||'')}</p>
+   <p class="cap">${esc(c.cap||'')}</p>
+  </div>
+  <div>
+   <h3>${esc(c.title)}</h3>
+   <p class="meta">${esc(c.meta||'')}</p>
+   ${c.body?`<h4>The brief</h4><p class="body">${esc(c.body)}</p>`:''}
+   ${(c.points||[]).length?`<h4>What I built</h4><ul class="points">${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+   ${(c.tags||[]).length?`<ul class="tags" aria-label="Stack">${c.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+  </div>
+ </article>`).join('');
+const renderJump=list=>list.map(c=>`<li><a href="#p-${esc(c.id)}">${esc(c.title)}</a></li>`).join('');
+/* render:end */
+
+const sorted=l=>[...(l||[])].sort((a,b)=>(a.order??0)-(b.order??0));
+const showStudies=list=>{
+ if(!list.length)return;
+ $('studies').innerHTML=renderStudies(list);$('jump').innerHTML=renderJump(list);$('statCases').textContent=list.length;
+ if(location.hash){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}
+};
+const loadStudies=async()=>{
+ let list=null;
+ const cfg=window.SITE_CONFIG||{};
+ if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
+  try{
+   const r=await fetch(`${cfg.supabaseUrl}/rest/v1/content?select=id,data&collection=eq.projects`,{headers:{apikey:cfg.supabaseAnonKey}});
+   if(r.ok){const rows=await r.json();if(rows.length)list=rows.map(x=>({...x.data,id:x.id}))}
+  }catch(e){}
+ }
+ if(!list){try{const r=await fetch('content.json');if(r.ok)list=(await r.json()).projects}catch(e){}}
+ if(list)showStudies(sorted(list));
+};
+loadStudies();
+
+/* GitHub repositories, read live from GitHub's public API */
+const USER='Teddy-GH',SKIP=new Set(['teddy-gh.github.io']);
+const LANG={Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#3178c6','C#':'#178600',Java:'#b07219','Jupyter Notebook':'#DA5B0B',HTML:'#e34c26',CSS:'#563d7c',Go:'#00ADD8',Dart:'#00B4AB',PHP:'#4F5D95',Kotlin:'#A97BFF',Shell:'#89e051',Vue:'#41b883'};
+const AI=/(^|[-_ ])(ai|ml|llm|agent|agents|rag|gpt|mcp|fraud|detection|forecast|timeseries|portfolio-optimization|planner|nlp|vision)([-_ ]|$)/i;
+const nice=n=>n.replace(/[-_]+/g,' ').replace(/\b(ai|api|crm|ml|llm|rag|mcp|ui|fe|be)\b/gi,m=>m.toUpperCase()).replace(/\bmgmt\b/gi,'management').replace(/(^|\s)\S/g,m=>m.toUpperCase()).replace(/\bNextjs\b/,'Next.js');
+const ago=d=>{const s=(Date.now()-new Date(d))/864e5;if(s<1)return'today';if(s<30)return`${Math.round(s)} days ago`;const m=Math.round(s/30.4);if(m<12)return`${m} month${m>1?'s':''} ago`;const y=Math.round(m/12);return`${y} year${y>1?'s':''} ago`};
+const PAGE=12;let all=[],shown=PAGE,lang='All',query='';
+
+const cacheGet=k=>{try{const v=JSON.parse(localStorage.getItem(k));if(v&&Date.now()-v.t<36e5)return v.d}catch(e){}return null};
+const cacheSet=(k,d)=>{try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
+
+const fetchRepos=async()=>{
+ const c=cacheGet('tg-gh-repos');if(c)return c;
+ const out=[];
+ for(let page=1;page<=3;page++){
+  const r=await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}&sort=pushed`,{headers:{Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw new Error(r.status);
+  const batch=await r.json();out.push(...batch);if(batch.length<100)break;
+ }
+ const slim=out.filter(r=>!r.fork&&!r.archived&&!SKIP.has(r.name.toLowerCase())).map(r=>({name:r.name,url:r.html_url,desc:r.description||'',lang:r.language||'',stars:r.stargazers_count,pushed:r.pushed_at,home:r.homepage||'',topics:r.topics||[],branch:r.default_branch||'main'}));
+ cacheSet('tg-gh-repos',slim);return slim;
+};
+
+/* a short summary from the README for highlighted repos that have no description */
+const readmeLine=async r=>{
+ const k='tg-gh-readme-'+r.name,c=cacheGet(k);if(c!==null)return c;
+ let line='';
+ try{
+  const res=await fetch(`https://raw.githubusercontent.com/${USER}/${r.name}/${r.branch}/README.md`);
+  if(res.ok){
+   const md=await res.text();
+   const para=md.replace(/```[\s\S]*?```/g,'').split(/\n\s*\n/).map(p=>p.trim()).find(p=>p&&!/^(#|!\[|<|\||-{3}|\[!\[|>)/.test(p)&&p.replace(/[^a-z]/gi,'').length>40)||'';
+   line=para.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_`]/g,'').replace(/\s+/g,' ').slice(0,260);
+  }
+ }catch(e){}
+ cacheSet(k,line);return line;
+};
+
+const card=r=>`
+ <article class="repo${r.feat?' feat':''}">
+  ${r.feat?'<span class="badge">Highlight</span>':''}
+  <h3><a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(nice(r.name))}</a></h3>
+  <p class="slug mono">${esc(USER)}/${esc(r.name)}</p>
+  ${r.desc?`<p class="desc">${esc(r.desc)}</p>`:''}
+  ${r.topics.length?`<ul class="topics">${r.topics.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+  <p class="foot">
+   ${r.lang?`<span class="lang"><i style="background:${LANG[r.lang]||'var(--soft)'}"></i>${esc(r.lang)}</span>`:''}
+   ${r.stars?`<span>★ ${r.stars}</span>`:''}
+   <span>Updated ${esc(ago(r.pushed))}</span>
+   ${/^https:\/\//.test(r.home)?`<a class="demo" href="${esc(r.home)}" rel="noopener" target="_blank">Live demo</a>`:''}
+  </p>
+ </article>`;
+
+const draw=()=>{
+ const q=query.toLowerCase();
+ const list=all.filter(r=>(lang==='All'||r.lang===lang)&&(!q||(r.name+' '+r.desc+' '+r.topics.join(' ')).toLowerCase().includes(q)));
+ $('repos').innerHTML=list.length?list.slice(0,shown).map(card).join(''):'<p class="note">No repositories match that.</p>';
+ $('moreBtn').hidden=list.length<=shown;
+ $('moreBtn').textContent=`Show more (${list.length-shown} left)`;
+};
+const drawLangs=()=>{
+ const counts={};all.forEach(r=>{if(r.lang)counts[r.lang]=(counts[r.lang]||0)+1});
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ $('langs').innerHTML=[['All',all.length],...top].map(([l,n])=>`<button type="button" class="chip" data-lang="${esc(l)}" aria-pressed="${l===lang}">${l!=='All'?`<span class="dot" style="background:${LANG[l]||'var(--soft)'}"></span>`:''}${esc(l)} <span>${n}</span></button>`).join('');
+};
+$('langs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;lang=b.dataset.lang;shown=PAGE;drawLangs();draw()});
+$('q').addEventListener('input',e=>{query=e.target.value.trim();shown=PAGE;draw()});
+$('moreBtn').addEventListener('click',()=>{shown+=PAGE;draw()});
+
+(async()=>{
+ try{
+  const repos=await fetchRepos();
+  repos.forEach(r=>{r.feat=AI.test(r.name)||AI.test(r.desc)||!!r.home});
+  all=[...repos.filter(r=>r.feat),...repos.filter(r=>!r.feat)];
+  $('statRepos').textContent=all.length;
+  drawLangs();draw();
+  const need=all.filter(r=>r.feat&&!r.desc).slice(0,8);
+  await Promise.all(need.map(async r=>{r.desc=await readmeLine(r)}));
+  if(need.some(r=>r.desc))draw();
+ }catch(e){
+  $('repos').innerHTML='';
+  document.querySelector('.tools').hidden=true;
+  $('ghNote').hidden=false;
+  $('ghNote').innerHTML='GitHub isn\'t answering right now. You can see all my repositories on <a href="https://github.com/Teddy-GH" rel="noopener" target="_blank">github.com/Teddy-GH</a>.';
+ }
+})();
+
+try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}) }catch(e){}
+}
+</script>
+</body>
+</html>
