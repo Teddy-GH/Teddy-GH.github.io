@@ -24,14 +24,14 @@
 <meta name="apple-mobile-web-app-title" content="Teddy Girma">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@500;700&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tewodros Girma","alternateName":"Teddy Girma","jobTitle":"Senior AI/Fullstack Engineer","url":"https://teddy-gh.github.io/","email":"mailto:teddygirma20@gmail.com","sameAs":["https://www.linkedin.com/in/tewodros-girma1/","https://github.com/Teddy-GH"],"knowsAbout":["Agentic AI","Model Context Protocol","Large Language Models","Retrieval-Augmented Generation","Microsoft Azure","Python","FastAPI","Next.js","Multi-tenant SaaS"],"alumniOf":"Jimma University"}
 </script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#e7e4df,#171513);--ink:light-dark(#000,#ede9e3);--soft:light-dark(#4a4540,#b3aca3);
---panel:light-dark(#fff,#221f1c);--line:light-dark(#c9c4bc,#3a3531);--brick:light-dark(#c8371e,#ec5a3e);
+--panel:light-dark(#fff,#221f1c);--line:light-dark(#c9c4bc,#3a3531);--brick:light-dark(#c8371e,#ec5a3e);--gold:light-dark(#b9862c,#d9a441);
 --shade:light-dark(#cfcac2,#0c0b0a);--wire:light-dark(#8a837b,#6c655e);--dark:light-dark(#000,#0e0d0c);--on-dark:#ede9e3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -123,6 +123,29 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .track{position:relative;height:18px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--years,14)));border-radius:2px}
 .bar{position:absolute;top:2px;bottom:2px;background:var(--ink);border-radius:3px}
 .bar.now{background:var(--brick)}
+
+/* touches from Ethiopian weaving and Ge'ez script */
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brick)}
+.kicker [lang=am]{font-family:"Noto Sans Ethiopic",sans-serif;text-transform:none;letter-spacing:0;font-size:17px}
+.kicker::before{content:"";width:22px;height:8px;background:repeating-linear-gradient(90deg,var(--brick) 0 4px,var(--gold) 4px 6px,currentColor 6px 8px);border-radius:1px}
+.skills .kicker{color:#ff7a5e}
+.tibeb{height:10px;background:
+ linear-gradient(45deg,transparent 33%,var(--gold) 33% 40%,transparent 40% 60%,var(--gold) 60% 67%,transparent 67%) 0 0/20px 10px,
+ repeating-linear-gradient(90deg,var(--brick) 0 20px,#2a2622 20px 40px)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:5px;border:1px solid var(--line);color:var(--soft);margin-top:10px}
+.status.live{color:var(--brick);border-color:var(--brick)}
+.status.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 25%,transparent)}
+:root.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+:root.rv-on .rv.in,body.editing .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){:root.rv-on .rv{opacity:1;transform:none;transition:none}}
+@media print{:root.rv-on .rv{opacity:1;transform:none}.hurry,.tibeb{display:none}}
+.hurry{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:4;display:none;align-items:center;gap:8px;padding:10px 14px;background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--brick);font-size:15px;text-decoration:none;transition:opacity .3s ease}
+.hurry b{color:var(--brick)}
+.hurry.hide{opacity:0;pointer-events:none}
+@media(min-width:900px){.hurry{display:inline-flex}}
+body.editing .hurry{display:none}
+.clock{display:block;font-size:14px;color:var(--soft);font-weight:400;margin-top:2px}
+.clock [lang=am]{font-family:"Noto Sans Ethiopic",sans-serif}
 
 /* skills */
 .skills{background:var(--dark);color:var(--on-dark)}
@@ -240,7 +263,7 @@ dialog textarea{resize:vertical}
     <a class="btn" href="https://github.com/Teddy-GH" rel="noopener" target="_blank">GitHub</a>
    </div>
    <dl class="facts">
-    <div><dt>Based in</dt><dd>Addis Ababa, UTC+3</dd></div>
+    <div><dt>Based in</dt><dd>Addis Ababa, UTC+3<span class="clock" id="clock"></span></dd></div>
     <div><dt>Works with</dt><dd>Teams in the US, Canada and Ethiopia</dd></div>
     <div><dt>Languages</dt><dd>English and Amharic</dd></div>
    </dl>
@@ -273,6 +296,7 @@ dialog textarea{resize:vertical}
 
 <section class="band work" id="work" aria-labelledby="work-title">
  <div class="wrap">
+  <p class="kicker"><span>Work</span><span lang="am">ሥራዎች</span></p>
   <h2 id="work-title">Selected work</h2>
   <p class="lede">Production systems for travel, fintech, agriculture, HR tech and education, with the result each one delivered.</p>
   <div id="cases"><!--pre:cases-->
@@ -280,7 +304,7 @@ dialog textarea{resize:vertical}
   <p class="fig">10–15<small>enterprise APIs turned into tools AI agents can call</small></p>
   <div>
    <h3>Agent tool layer for a global travel group</h3>
-   <p class="meta">Internova Travel Group, 2026 to now</p>
+   <p class="meta">Internova Travel Group, 2026 to now</p><span class="status live">Current</span>
    <h4>The brief</h4><p class="body">Internova is a New York based family of travel brands with a worldwide network of travel advisors. AI agents need live travel data, but they should never hold raw API keys or see more than one customer&#39;s data.</p>
    <h4>What I built</h4><ul><li>Exposed travel provider and AI model APIs as Model Context Protocol (MCP) tools through a shared Azure API Management gateway.</li><li>Put sign-in, rate limits, tenant rules and audit logging in the gateway, so every agent call is governed the same way.</li></ul>
    <ul class="tags" aria-label="Stack"><li>MCP</li><li>Azure API Management</li><li>Python</li><li>FastAPI</li><li>Agentic AI</li></ul>
@@ -291,7 +315,7 @@ dialog textarea{resize:vertical}
   <p class="fig">Many tenants<small>on one platform, each with its own data and single sign-on</small></p>
   <div>
    <h3>Multi-tenant AI travel booking platform</h3>
-   <p class="meta">Internova Travel Group, 2026 to now</p>
+   <p class="meta">Internova Travel Group, 2026 to now</p><span class="status live">Current</span>
    <h4>The brief</h4><p class="body">I lead the architecture of an AI booking platform for corporate travel clients, where each company gets isolated data, its own sign-in and an assistant that can search and act on real bookings.</p>
    <h4>What I built</h4><ul><li>Designed the core on FastAPI, PostgreSQL with schema-per-tenant isolation, Redis and Azure Service Bus.</li><li>Set up Microsoft Entra ID single sign-on for every client company.</li><li>Built RAG pipelines, streaming chat in Next.js and tool-calling workflows across Anthropic, OpenAI and Azure OpenAI models.</li></ul>
    <ul class="tags" aria-label="Stack"><li>FastAPI</li><li>PostgreSQL</li><li>Microsoft Entra ID</li><li>RAG</li><li>Next.js</li></ul>
@@ -302,7 +326,7 @@ dialog textarea{resize:vertical}
   <p class="fig">+20%<small>revenue and customer satisfaction, at 98% uptime</small></p>
   <div>
    <h3>Recognition SaaS for Engage2Excel</h3>
-   <p class="meta">Excellerent Solutions, client project, 2023 to 2025</p>
+   <p class="meta">Excellerent Solutions, client project, 2023 to 2025</p><span class="status">Delivered 2025</span>
    <h4>The brief</h4><p class="body">I architected an end-to-end B2B employee recognition platform for a Canadian HR tech company, and led the engineering team that built it.</p>
    <h4>What I built</h4><ul><li>Brought in test-driven development, which cut production bugs by 25%.</li><li>Built a Storybook component library that cut development time by 25%.</li></ul>
    <ul class="tags" aria-label="Stack"><li>React</li><li>.NET Core</li><li>Storybook</li><li>TDD</li><li>Azure DevOps</li></ul>
@@ -313,7 +337,7 @@ dialog textarea{resize:vertical}
   <p class="fig">+30%<small>mobile user engagement after launch</small></p>
   <div>
    <h3>My company&#39;s first Progressive Web App</h3>
-   <p class="meta">Excellerent Solutions, 2020 to 2025</p>
+   <p class="meta">Excellerent Solutions, 2020 to 2025</p><span class="status">Delivered 2025</span>
    <h4>The brief</h4><p class="body">I shipped Excellerent&#39;s first PWA in Next.js: installable on a phone&#39;s home screen, fast on weak networks and usable offline. This portfolio is built the same way.</p>
    <h4>What I built</h4><ul><li>Led delivery of the EPP enterprise platform for 10,000+ users and the Debias survey platform with React, Angular and .NET Core.</li><li>Set up Azure DevOps CI/CD on those projects, which cut deployment errors by 30%.</li></ul>
    <ul class="tags" aria-label="Stack"><li>Next.js</li><li>PWA</li><li>Service workers</li><li>React</li></ul>
@@ -324,7 +348,7 @@ dialog textarea{resize:vertical}
   <p class="fig">4 platforms<small>for Ethiopian farmers, agribusinesses, lenders and insurers</small></p>
   <div>
    <h3>ShegaFre, eVoucher, AgriVa and Insurance</h3>
-   <p class="meta">Kifiya Financial Technology, 2025 to now</p>
+   <p class="meta">Kifiya Financial Technology, 2025 to now</p><span class="status live">Current</span>
    <h4>The brief</h4><p class="body">Four platforms for Ethiopian agriculture. ShegaFre organizes the value chain for farmers, agribusinesses and buyers. eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans to farmers based on credit score. AgriVa is shared infrastructure that connects smallholder farmer households to finance, insurance, inputs, mechanization, warehousing and markets through one reusable profile per household, with an NFC card that works as offline identity and payment at agro-dealers and aggregation points. The fourth is an insurance platform.</p>
    <h4>What I built</h4><ul><li>Led backend architecture for ShegaFre on clean architecture with Java Spring Boot, and built the contract, farmer profile and user management modules.</li><li>Secured ShegaFre and eVoucher with Microsoft Identity and JWT, and set the team&#39;s unit testing standard.</li><li>Work as a fullstack engineer on AgriVa, the rails that banks, insurers, agro-dealers and off-takers plug into as partners, used by cooperatives, field agents and farmer households.</li></ul>
    <ul class="tags" aria-label="Stack"><li>Java Spring Boot</li><li>React 19</li><li>Microsoft Identity</li><li>Clean architecture</li><li>NFC</li><li>Offline-first</li></ul>
@@ -335,7 +359,7 @@ dialog textarea{resize:vertical}
   <p class="fig">1M+ ETB<small>a month in revenue for the university</small></p>
   <div>
    <h3>E-learning and campus platform</h3>
-   <p class="meta">Hawassa University, 2013 to 2016</p>
+   <p class="meta">Hawassa University, 2013 to 2016</p><span class="status">Delivered 2016</span>
    <h4>The brief</h4><p class="body">My first production system: e-learning and campus management for the whole university community, on web and mobile.</p>
    <h4>What I built</h4><ul><li>Integrated the Koha library system into the digital library, cutting book procurement costs by 23% in the first quarter.</li><li>Built LabSys, a chemical inventory and lab management system for researchers and students.</li></ul>
    <ul class="tags" aria-label="Stack"><li>React</li><li>React Native</li><li>Node.js</li></ul>
@@ -346,7 +370,7 @@ dialog textarea{resize:vertical}
   <p class="fig">Side project<small>built end to end in my own time</small></p>
   <div>
    <h3>YeneGwezna, an Ethiopian road trip planner</h3>
-   <p class="meta">Personal project</p>
+   <p class="meta">Personal project</p><span class="status">Side project</span>
    <h4>The brief</h4><p class="body">A trip planner that plans Ethiopian road trips with an AI assistant, live routes and payments.</p>
    <h4>What I built</h4><ul><li>.NET 9 microservices with domain-driven design, CQRS and an outbox processor.</li><li>GPT-4o answers streamed over server-sent events, with Amadeus travel data, Mapbox routing and Stripe payments.</li></ul>
    <ul class="tags" aria-label="Stack"><li>.NET 9</li><li>GPT-4o</li><li>Mapbox</li><li>React</li><li>Tailwind CSS</li></ul>
@@ -360,6 +384,7 @@ dialog textarea{resize:vertical}
 
 <section class="band" id="how" aria-labelledby="how-title">
  <div class="wrap">
+  <p class="kicker"><span>Principles</span><span lang="am">መርሆዎች</span></p>
   <h2 id="how-title">How I work</h2>
   <div class="rules" id="principles"><!--pre:principles--><div data-id="rules-live-in-the-gateway-not-the-prompt"><h3>Rules live in the gateway, not the prompt</h3><p>Sign-in, rate limits, tenant rules and audit logs belong in infrastructure, so every agent call is governed the same way and a clever prompt can&#39;t talk its way past them.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt">Edit</button><button type="button" data-act="up" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="rules-live-in-the-gateway-not-the-prompt">Delete</button></div></div><div data-id="one-customer-never-sees-another-s-data"><h3>One customer never sees another&#39;s data</h3><p>On multi-tenant platforms I design isolation into the database, the sign-in and the AI layer, and test it, including what the model can reach.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="one-customer-never-sees-another-s-data">Edit</button><button type="button" data-act="up" data-col="principles" data-id="one-customer-never-sees-another-s-data" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="one-customer-never-sees-another-s-data" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="one-customer-never-sees-another-s-data">Delete</button></div></div><div data-id="tests-come-first-then-speed"><h3>Tests come first, then speed</h3><p>Test-driven development and CI/CD are how my teams ship often without breaking what customers rely on.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="tests-come-first-then-speed">Edit</button><button type="button" data-act="up" data-col="principles" data-id="tests-come-first-then-speed" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="tests-come-first-then-speed" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="tests-come-first-then-speed">Delete</button></div></div><div data-id="judge-the-work-by-what-it-changed"><h3>Judge the work by what it changed</h3><p>Revenue, engagement, cost and bugs in production are the measures I report, not lines of code or tickets closed.</p><div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="principles" data-id="judge-the-work-by-what-it-changed">Edit</button><button type="button" data-act="up" data-col="principles" data-id="judge-the-work-by-what-it-changed" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="principles" data-id="judge-the-work-by-what-it-changed" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="principles" data-id="judge-the-work-by-what-it-changed">Delete</button></div></div><!--/pre--></div>
   <button type="button" class="admin add" data-act="add" data-col="principles">Add a principle</button>
@@ -368,6 +393,7 @@ dialog textarea{resize:vertical}
 
 <section class="band work" id="experience" aria-labelledby="exp-title">
  <div class="wrap">
+  <p class="kicker"><span>Experience</span><span lang="am">ልምድ</span></p>
   <h2 id="exp-title">13+ years of shipping, from campus systems to AI agents</h2>
   <p class="lede">Each bar is a role, on one shared timeline from 2013 to today. Brick marks the roles I hold now.</p>
   <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"><!--pre:ticks--><span style="left:0.00%">2013</span><span style="left:14.29%">2015</span><span style="left:28.57%">2017</span><span style="left:42.86%">2019</span><span style="left:57.14%">2021</span><span style="left:71.43%">2023</span><span style="left:85.71%">2025</span><span style="left:100.00%">2027</span><!--/pre--></div></div>
@@ -418,8 +444,10 @@ dialog textarea{resize:vertical}
  </div>
 </section>
 
+<div class="tibeb" aria-hidden="true"></div>
 <section class="band skills" id="skills" aria-labelledby="skills-title">
  <div class="wrap">
+  <p class="kicker"><span>Skills</span><span lang="am">ክህሎቶች</span></p>
   <h2 id="skills-title">What I bring to a team</h2>
   <p class="lede">Agentic AI on top of a decade of full-stack and architecture work, which is what gets AI out of the demo and into production.</p>
   <div class="groups" id="groups"><!--pre:groups--><article class="sk lead" data-id="agentic-ai-and-llms">
@@ -448,6 +476,7 @@ dialog textarea{resize:vertical}
 <section class="band contact" id="contact" aria-labelledby="contact-title">
  <div class="wrap">
   <div>
+   <p class="kicker"><span>Contact</span><span lang="am">አግኙኝ</span></p>
    <h2 id="contact-title">Have a hard problem where AI meets real business systems?</h2>
    <p class="lede">I'm glad to talk about senior AI engineering, agent tooling and architecture roles.</p>
   </div>
@@ -463,8 +492,10 @@ dialog textarea{resize:vertical}
  </div>
 </section>
 </main>
+<a class="hurry" id="hurry" href="cv.html">In a hurry? <b>My 1-page CV</b> · 1 min</a>
 
 <footer>
+ <div class="tibeb" aria-hidden="true"></div>
  <div class="band"><div class="wrap">
   <span>Tewodros (Teddy) Girma, ቴዎድሮስ ግርማ</span>
   <span>This site works offline and installs as an app.</span>
@@ -586,6 +617,8 @@ toolEls.forEach((g,i)=>{
 setTimeout(()=>call(0),reduce?0:700);
 
 /* render:start */
+const statusOf=m=>{m=String(m||'');if(/to now|present/i.test(m))return '<span class="status live">Current</span>';const y=m.match(/(?:to|–|-)\s*(\d{4})\s*$/);if(y)return `<span class="status">Delivered ${y[1]}</span>`;if(/personal|side/i.test(m))return '<span class="status">Side project</span>';return ''};
+
 const ym2y=s=>{const m=/^(\d{4})-(\d{2})$/.exec(s);return m?+m[1]+(+m[2]-1)/12:null};
 const parsePeriod=p=>{const m=/^\s*(\d{4}-\d{2})\s+to\s+(\d{4}-\d{2}|now)\s*$/i.exec(p||'');return m?[ym2y(m[1]),/now/i.test(m[2])?null:ym2y(m[2])]:null};
 const tools_=(col,id)=>`<div class="ed admin" role="group" aria-label="Edit controls"><button type="button" data-act="edit" data-col="${col}" data-id="${esc(id)}">Edit</button><button type="button" data-act="up" data-col="${col}" data-id="${esc(id)}" aria-label="Move up">Move up</button><button type="button" data-act="down" data-col="${col}" data-id="${esc(id)}" aria-label="Move down">Move down</button><button type="button" class="del" data-act="delete" data-col="${col}" data-id="${esc(id)}">Delete</button></div>`;
@@ -595,7 +628,7 @@ const R={
   <p class="fig">${esc(c.fig||'')}<small>${esc(c.cap||'')}</small></p>
   <div>
    <h3>${esc(c.title)}</h3>
-   <p class="meta">${esc(c.meta||'')}</p>
+   <p class="meta">${esc(c.meta||'')}</p>${statusOf(c.meta)}
    ${c.body?`<h4>The brief</h4><p class="body">${esc(c.body)}</p>`:''}
    ${(c.points||[]).length?`<h4>What I built</h4><ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
    ${(c.tags||[]).length?`<ul class="tags" aria-label="Stack">${c.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
@@ -819,6 +852,40 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.clas
 ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;ib.classList.remove('show')});
 addEventListener('appinstalled',()=>ib.classList.remove('show'));
 }
+</script>
+<script>
+/* Addis Ababa time and the Ethiopian calendar date */
+(()=>{
+ const el=document.getElementById('clock');if(!el)return;
+ const M=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜን'];
+ const ethDate=d=>{ // d: a Date whose UTC fields hold the Addis calendar day
+  const jdn=Math.floor(d.getTime()/864e5)+2440588;
+  const r=(jdn-1723856)%1461,n=r%365+365*Math.floor(r/1460);
+  const year=4*Math.floor((jdn-1723856)/1461)+Math.floor(r/365)-Math.floor(r/1460);
+  return {y:year,m:Math.floor(n/30)+1,d:n%30+1};
+ };
+ const tick=()=>{
+  const now=new Date(),addis=new Date(now.getTime()+3*36e5);
+  const day=new Date(Date.UTC(addis.getUTCFullYear(),addis.getUTCMonth(),addis.getUTCDate()));
+  const e=ethDate(day);
+  const time=now.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',timeZone:'Africa/Addis_Ababa'});
+  el.innerHTML=`${time} there now · <span lang="am">${M[e.m-1]} ${e.d}, ${e.y} ዓ.ም.</span>`;
+ };
+ tick();setInterval(tick,30000);
+})();
+/* hide the CV shortcut once the contact section shows */
+(()=>{const h=document.getElementById('hurry'),c=document.getElementById('contact');if(!h||!c||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(([e])=>h.classList.toggle('hide',e.isIntersecting)).observe(c)})();
+
+/* gentle reveal as sections scroll into view */
+(()=>{
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const SEL='.case,.row,.sk,.rules>div,.extra>div,.contact .links';
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ const scan=()=>document.querySelectorAll(SEL).forEach(el=>{if(el.classList.contains('rv'))return;const r=el.getBoundingClientRect();el.classList.add('rv');if(r.top<innerHeight)el.classList.add('in');else io.observe(el)});
+ document.documentElement.classList.add('rv-on');scan();
+ let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,50)}).observe(document.querySelector('main'),{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
