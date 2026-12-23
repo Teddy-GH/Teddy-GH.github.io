@@ -227,7 +227,8 @@
     "Streaming AI interfaces",
     "Anthropic, OpenAI and Azure OpenAI",
     "LangChain"
-   ]
+   ],
+   "blurb": "Agents that call real systems through MCP tools, grounded with RAG and checked with evaluations before release."
   },
   {
    "id": "architecture",
@@ -238,9 +239,11 @@
     "Schema-per-tenant PostgreSQL",
     "Microservices and micro-frontends",
     "Domain-driven design and CQRS",
+    "Clean architecture",
     "Microsoft Entra ID single sign-on",
     "Redis and Azure Service Bus"
-   ]
+   ],
+   "blurb": "Multi-tenant platforms that keep each client's data separate, with clear domain boundaries and event-driven parts."
   },
   {
    "id": "full-stack",
@@ -252,8 +255,10 @@
     "Java Spring Boot",
     "Node.js, NestJS and GraphQL",
     "React, Next.js and TypeScript",
-    "React Native and PWAs"
-   ]
+    "React Native, PWAs and offline-first apps",
+    "Tailwind CSS and Storybook"
+   ],
+   "blurb": "From API to interface across Python, .NET, Java and Node, with React and Next.js on the front."
   },
   {
    "id": "cloud-and-delivery",
@@ -265,7 +270,8 @@
     "Docker",
     "CI/CD with Azure DevOps, GitHub Actions and GitLab",
     "TDD with Jest, RTL and xUnit"
-   ]
+   ],
+   "blurb": "Azure and AWS infrastructure, shipped through automated tests and CI/CD pipelines."
   },
   {
    "id": "leadership",
@@ -276,7 +282,8 @@
     "Team lead across client engagements",
     "Design reviews for rules engines and AI output safety",
     "Testing and CI/CD standards that stick"
-   ]
+   ],
+   "blurb": "About 2.5 years managing teams on national and international projects."
   }
  ],
  "principles": [
