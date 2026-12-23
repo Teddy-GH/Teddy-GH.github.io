@@ -157,7 +157,7 @@ footer .band{padding-block:24px}
   </div>
   <div class="stats" aria-label="At a glance">
    <div><b id="statCases">7</b><span>case studies</span></div>
-   <div><b id="statRepos">20</b><span>projects on GitHub</span></div>
+   <div><b id="statRepos">17</b><span>projects on GitHub</span></div>
    <div><b>13+</b><span>years shipping</span></div>
   </div>
  </div>
@@ -363,8 +363,8 @@ loadStudies();
 /* GitHub repositories, read live from GitHub's public API */
 const USER='Teddy-GH';
 /* Only these repositories are shown, in this order. Add a name here to show another one. */
-const KEEP=['wanderlust-ai','multi-agent-travel-booking','travel-planner-ai','nextjs-travel-guide-ai','travel-planner-api','guzo-app',
- 'Intelligent-Complaint-Analysis-for-Financial-Services','Credit-Scoring-Model-','Fraud-Detection','fraud-detection-with-clean','TimeSeries-Portfolio-Optimization','Shippinga-Data-Product',
+const KEEP=['wanderlust-ai','multi-agent-travel-booking','travel-planner-ai','travel-planner-api',
+ 'Intelligent-Complaint-Analysis-for-Financial-Services','Credit-Scoring-Model-','Fraud-Detection','TimeSeries-Portfolio-Optimization','Shippinga-Data-Product',
  'true-key','digital-agri-platform','e-voucher-web-app','inventory-management-saas','ethio-rent-hub','property-mgmt-api-uv','crm','Microservice-RabbitMQ'].map(n=>n.toLowerCase());
 const LANG={Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#3178c6','C#':'#178600',Java:'#b07219','Jupyter Notebook':'#DA5B0B',HTML:'#e34c26',CSS:'#563d7c',Go:'#00ADD8',Dart:'#00B4AB',PHP:'#4F5D95',Kotlin:'#A97BFF',Shell:'#89e051',Vue:'#41b883'};
 const AI=/(^|[-_ ])(ai|ml|llm|agent|agents|rag|gpt|mcp|fraud|detection|forecast|timeseries|portfolio-optimization|planner|nlp|vision)([-_ ]|$)/i;
@@ -375,31 +375,27 @@ const PAGE=12;let all=[],shown=PAGE,lang='All',query='';
 const cacheGet=k=>{try{const v=JSON.parse(localStorage.getItem(k));if(v&&Date.now()-v.t<36e5)return v.d}catch(e){}return null};
 const cacheSet=(k,d)=>{try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
 
+/* repos.json holds the chosen repositories (rebuild it with update-repos.py).
+   GitHub's API refreshes dates and descriptions when it answers; it allows each visitor 60 calls an hour. */
 const fetchRepos=async()=>{
- const c=cacheGet('tg-gh-repos-v2');if(c)return c;
- const out=[];
- for(let page=1;page<=3;page++){
-  const r=await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}&sort=pushed`,{headers:{Accept:'application/vnd.github+json'}});
-  if(!r.ok)throw new Error(r.status);
-  const batch=await r.json();out.push(...batch);if(batch.length<100)break;
- }
- const slim=out.filter(r=>!r.fork&&KEEP.includes(r.name.toLowerCase())).sort((a,b)=>KEEP.indexOf(a.name.toLowerCase())-KEEP.indexOf(b.name.toLowerCase())).map(r=>({name:r.name,url:r.html_url,desc:(r.description||'').replace(/\s*·\s*Built with \w+\s*$/i,''),lang:r.language||'',stars:r.stargazers_count,pushed:r.pushed_at,home:r.homepage||'',topics:r.topics||[],branch:r.default_branch||'main'}));
- cacheSet('tg-gh-repos-v2',slim);return slim;
-};
-
-/* a short summary from the README for highlighted repos that have no description */
-const readmeLine=async r=>{
- const k='tg-gh-readme-'+r.name,c=cacheGet(k);if(c!==null)return c;
- let line='';
+ const c=cacheGet('tg-gh-repos-v3');if(c)return c;
+ const r0=await fetch('repos.json');if(!r0.ok)throw new Error(r0.status);
+ const base=await r0.json();
  try{
-  const res=await fetch(`https://raw.githubusercontent.com/${USER}/${r.name}/${r.branch}/README.md`);
-  if(res.ok){
-   const md=await res.text();
-   const para=md.replace(/```[\s\S]*?```/g,'').split(/\n\s*\n/).map(p=>p.trim()).find(p=>p&&!/^(#|!\[|<|\||-{3}|\[!\[|>)/.test(p)&&p.replace(/[^a-z]/gi,'').length>40)||'';
-   line=para.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_`]/g,'').replace(/\s+/g,' ').slice(0,260);
+  const live={};
+  for(let page=1;page<=2;page++){
+   const r=await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}&sort=pushed`,{headers:{Accept:'application/vnd.github+json'}});
+   if(!r.ok)break;
+   const batch=await r.json();batch.forEach(x=>{live[x.name.toLowerCase()]=x});
+   if(batch.length<100||base.every(b=>live[b.name.toLowerCase()]))break;
   }
+  base.forEach(b=>{const x=live[b.name.toLowerCase()];if(!x)return;
+   b.pushed=x.pushed_at;b.stars=x.stargazers_count;b.home=x.homepage||b.home;b.topics=x.topics&&x.topics.length?x.topics:b.topics;
+   const d=(x.description||'').replace(/\s*·\s*Built with \w+\s*$/i,'');if(d)b.desc=d});
  }catch(e){}
- cacheSet(k,line);return line;
+ const list=base.filter(r=>KEEP.includes(r.name.toLowerCase())).sort((a,b)=>KEEP.indexOf(a.name.toLowerCase())-KEEP.indexOf(b.name.toLowerCase()));
+ list.forEach(r=>{r.topics=r.topics||[];r.desc=r.desc||''});
+ cacheSet('tg-gh-repos-v3',list);return list;
 };
 
 const card=r=>`
@@ -440,14 +436,11 @@ $('moreBtn').addEventListener('click',()=>{shown+=PAGE;draw()});
   all=repos;
   $('statRepos').textContent=all.length;
   drawLangs();draw();
-  const need=all.filter(r=>!r.desc);
-  await Promise.all(need.map(async r=>{r.desc=await readmeLine(r)}));
-  if(need.some(r=>r.desc))draw();
  }catch(e){
   $('repos').innerHTML='';
   document.querySelector('.tools').hidden=true;
   $('ghNote').hidden=false;
-  $('ghNote').innerHTML='GitHub isn\'t answering right now. You can see all my repositories on <a href="https://github.com/Teddy-GH" rel="noopener" target="_blank">github.com/Teddy-GH</a>.';
+  $('ghNote').innerHTML='The project list didn\'t load. You can see all my repositories on <a href="https://github.com/Teddy-GH" rel="noopener" target="_blank">github.com/Teddy-GH</a>.';
  }
 })();
 

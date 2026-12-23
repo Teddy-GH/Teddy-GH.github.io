@@ -1,0 +1,172 @@
+[
+ {
+  "name": "wanderlust-ai",
+  "url": "https://github.com/Teddy-GH/wanderlust-ai",
+  "desc": "",
+  "lang": "Python",
+  "stars": 0,
+  "pushed": "2026-09-01T08:58:52Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "multi-agent-travel-booking",
+  "url": "https://github.com/Teddy-GH/multi-agent-travel-booking",
+  "desc": "A full-stack travel booking application powered by a multi-agent AI pipeline. Users search for flights, hotels, and car rentals across 20+ global destinations. Every request is handled by a chain of specialized LangChain agents that coordinate in real-time, wi",
+  "lang": "JavaScript",
+  "stars": 0,
+  "pushed": "2026-07-02T15:12:16Z",
+  "home": "https://multi-agent-travel-booking.vercel.app",
+  "topics": []
+ },
+ {
+  "name": "travel-planner-ai",
+  "url": "https://github.com/Teddy-GH/travel-planner-ai",
+  "desc": "",
+  "lang": "Python",
+  "stars": 0,
+  "pushed": "2026-07-21T12:47:23Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "travel-planner-api",
+  "url": "https://github.com/Teddy-GH/travel-planner-api",
+  "desc": "",
+  "lang": "C#",
+  "stars": 0,
+  "pushed": "2026-05-24T19:55:30Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "Intelligent-Complaint-Analysis-for-Financial-Services",
+  "url": "https://github.com/Teddy-GH/Intelligent-Complaint-Analysis-for-Financial-Services",
+  "desc": "",
+  "lang": "Jupyter Notebook",
+  "stars": 0,
+  "pushed": "2025-07-09T06:56:35Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "Credit-Scoring-Model-",
+  "url": "https://github.com/Teddy-GH/Credit-Scoring-Model-",
+  "desc": "",
+  "lang": "Jupyter Notebook",
+  "stars": 0,
+  "pushed": "2025-07-01T18:50:17Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "Fraud-Detection",
+  "url": "https://github.com/Teddy-GH/Fraud-Detection",
+  "desc": "A machine learning-powered fraud detection system for e-commerce and banking transactions. This project includes data preprocessing, feature engineering, model training, explainability (SHAP & LIME), API development with Flask, deployment with Docker, and visu",
+  "lang": "Jupyter Notebook",
+  "stars": 0,
+  "pushed": "2025-08-19T08:43:18Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "TimeSeries-Portfolio-Optimization",
+  "url": "https://github.com/Teddy-GH/TimeSeries-Portfolio-Optimization",
+  "desc": "",
+  "lang": "Jupyter Notebook",
+  "stars": 0,
+  "pushed": "2025-08-13T18:03:29Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "Shippinga-Data-Product",
+  "url": "https://github.com/Teddy-GH/Shippinga-Data-Product",
+  "desc": "This project is a modern data pipeline designed to generate business insights on Ethiopian medical businesses by extracting and analyzing data from public Telegram channels. The platform is designed with scalability and reproducibility in mind, using tools lik",
+  "lang": "Jupyter Notebook",
+  "stars": 0,
+  "pushed": "2025-07-16T07:13:32Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "true-key",
+  "url": "https://github.com/Teddy-GH/true-key",
+  "desc": "True Key is a fintech portal designed for farmers to manage multi-purpose cards that function as both digital identity and payment wallets.",
+  "lang": "TypeScript",
+  "stars": 0,
+  "pushed": "2026-03-28T08:51:18Z",
+  "home": "https://agritap.vercel.app",
+  "topics": []
+ },
+ {
+  "name": "digital-agri-platform",
+  "url": "https://github.com/Teddy-GH/digital-agri-platform",
+  "desc": "",
+  "lang": "TypeScript",
+  "stars": 0,
+  "pushed": "2025-12-15T14:35:25Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "e-voucher-web-app",
+  "url": "https://github.com/Teddy-GH/e-voucher-web-app",
+  "desc": "",
+  "lang": "TypeScript",
+  "stars": 0,
+  "pushed": "2026-01-29T07:10:31Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "inventory-management-saas",
+  "url": "https://github.com/Teddy-GH/inventory-management-saas",
+  "desc": "A comprehensive SaaS-based inventory management system with multi-tenancy, stock management, point of sales, reporting, and user management features with mobile-responsive design.",
+  "lang": "TypeScript",
+  "stars": 0,
+  "pushed": "2026-03-23T15:15:17Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "ethio-rent-hub",
+  "url": "https://github.com/Teddy-GH/ethio-rent-hub",
+  "desc": "",
+  "lang": "TypeScript",
+  "stars": 0,
+  "pushed": "2026-05-12T14:26:03Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "property-mgmt-api-uv",
+  "url": "https://github.com/Teddy-GH/property-mgmt-api-uv",
+  "desc": "",
+  "lang": "Python",
+  "stars": 0,
+  "pushed": "2026-05-12T14:25:09Z",
+  "home": "",
+  "topics": []
+ },
+ {
+  "name": "crm",
+  "url": "https://github.com/Teddy-GH/crm",
+  "desc": "",
+  "lang": "TypeScript",
+  "stars": 0,
+  "pushed": "2025-08-19T11:03:33Z",
+  "home": "https://crm-neon-zeta.vercel.app",
+  "topics": []
+ },
+ {
+  "name": "Microservice-RabbitMQ",
+  "url": "https://github.com/Teddy-GH/Microservice-RabbitMQ",
+  "desc": "MicroRabbit",
+  "lang": "C#",
+  "stars": 0,
+  "pushed": "2022-06-27T11:47:26Z",
+  "home": "",
+  "topics": []
+ }
+]

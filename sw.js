@@ -1,6 +1,6 @@
 // Offline support: cache the app shell, keep Google Fonts fresh when online.
-const VERSION = 'tg-portfolio-v15';
-const SHELL = ['./', './index.html', './cv.html', './projects.html', './manifest.webmanifest', './content.json', './config.js',
+const VERSION = 'tg-portfolio-v16';
+const SHELL = ['./', './index.html', './cv.html', './projects.html', './manifest.webmanifest', './content.json', './repos.json', './config.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   }
 
   // Content and settings: network first, so edits show up; cached copy when offline.
-  if (url.origin === location.origin && /\/(content\.json|config\.js)$/.test(url.pathname)) {
+  if (url.origin === location.origin && /\/(content\.json|repos\.json|config\.js)$/.test(url.pathname)) {
     e.respondWith(fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return res;
