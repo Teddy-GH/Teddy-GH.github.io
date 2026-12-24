@@ -16,11 +16,11 @@ INK=HexColor('#111111');SOFT=HexColor('#55504a');BRICK=HexColor('#b8321b')
 name=ParagraphStyle('n',fontName='CB',fontSize=24,leading=27,textColor=INK)
 role=ParagraphStyle('r',fontName='CB',fontSize=12.5,leading=16,textColor=BRICK,spaceBefore=2)
 contact=ParagraphStyle('c',fontName='C',fontSize=10,leading=14,textColor=SOFT,spaceBefore=4)
-h=ParagraphStyle('h',fontName='CB',fontSize=11.5,leading=14,textColor=BRICK,spaceBefore=11,spaceAfter=2)
-body=ParagraphStyle('b',fontName='C',fontSize=10.5,leading=14,textColor=INK)
-jt=ParagraphStyle('jt',fontName='CB',fontSize=11,leading=14,textColor=INK,spaceBefore=7)
+h=ParagraphStyle('h',fontName='CB',fontSize=11.5,leading=14,textColor=BRICK,spaceBefore=9,spaceAfter=2)
+body=ParagraphStyle('b',fontName='C',fontSize=10.2,leading=13.3,textColor=INK)
+jt=ParagraphStyle('jt',fontName='CB',fontSize=11,leading=14,textColor=INK,spaceBefore=6)
 meta=ParagraphStyle('m',fontName='C',fontSize=9.5,leading=12.5,textColor=SOFT,spaceAfter=2)
-bul=ParagraphStyle('bu',parent=body,leftIndent=11,bulletIndent=2,spaceBefore=1.5)
+bul=ParagraphStyle('bu',parent=body,leftIndent=11,bulletIndent=2,spaceBefore=1)
 L=lambda url,text:f'<link href="{url}" color="#55504a"><u>{text}</u></link>'
 rule=lambda:HRFlowable(width='100%',thickness=0.6,color=HexColor('#cfc9c1'),spaceBefore=1,spaceAfter=3)
 def sec(t):return [Paragraph(t.upper(),h),rule()]
@@ -29,7 +29,7 @@ def job(title,where,points):
     items=[Paragraph(p,bul,bulletText='•') for p in points]
     return [KeepTogether(head+items[:1])]+items[1:]
 s=[]
-s+=[Paragraph('Tewodros (Teddy) Girma',name),Paragraph('Senior AI/Fullstack Engineer, 13+ years',role),
+s+=[Paragraph('Tewodros Girma',name),Paragraph('Senior AI/Fullstack Engineer, 13+ years',role),
  Paragraph('Website: '+L('https://teddy-gh.github.io/','teddy-gh.github.io')+' &nbsp;·&nbsp; Email: '+L('mailto:teddygirma20@gmail.com','teddygirma20@gmail.com'),contact),
  Paragraph('LinkedIn: '+L('https://www.linkedin.com/in/tewodros-girma1/','linkedin.com/in/tewodros-girma1')+' &nbsp;·&nbsp; GitHub: '+L('https://github.com/Teddy-GH','github.com/Teddy-GH'),ParagraphStyle('c2',parent=contact,spaceBefore=0)),
  Paragraph('Addis Ababa, Ethiopia (UTC+3) &nbsp;·&nbsp; English and Amharic',ParagraphStyle('c3',parent=contact,spaceBefore=0))]
@@ -45,20 +45,25 @@ s+=job('Head of Customer Experience, Kifiya Financial Technology','Addis Ababa, 
  'Lead product engineering for customer-facing platforms: design systems, micro-frontend architecture, performance and observability, with Product, Design and SRE teams; mentor engineers.'])
 s+=job('Senior Software Engineer, Kifiya Financial Technology','Addis Ababa, 01/2025 to 03/2026',[
  'Led backend architecture for ShegaFre, an agricultural value chain platform, delivering contract, farmer profile and user management modules with Java Spring Boot and React 19.',
- 'Built core logic for eVoucher, delivered with the Agricultural Transformation Institute, which distributes farm inputs and loans by credit score.',
+ "Built eVoucher's organization, region and farmer modules; eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans by credit score.",
  "Secured both platforms with Microsoft Identity and JWT, and set the team's unit testing standard."])
 s+=job('Senior Software Engineer and Team Lead, Excellerent Solutions','08/2020 to 07/2025, including client projects for Engage2Excel (Canada, 02/2023 to 01/2025) and TeleTracking (United States, 01/2025 to 04/2025)',[
  'Architected a B2B recognition SaaS for Engage2Excel that grew revenue and customer satisfaction by 20%, at 98% uptime, and led the engineering team that built it.',
  'Brought in test-driven development, cutting production bugs by 25%; built a Storybook component library that cut development time by 25%.',
  "Shipped the company's first Progressive Web App in Next.js, lifting mobile engagement by 30%.",
- 'Led delivery of Debias and the EPP platform (10,000+ users) with React, Angular and .NET Core; Azure DevOps CI/CD cut deployment errors by 30%.',
- 'Built TeleTracking healthcare services with React, Tailwind CSS and Python on AWS Lambda and Terraform, in a microservices and micro-frontend design.'])
+ 'Led delivery of the EPP platform (10,000+ users) and the Debias survey platform, which earned a client Certificate of Recognition, with React, Angular and .NET Core; Azure DevOps CI/CD cut deployment errors by 30%.',
+ "Built The Pittsburgh Study's research survey platform: a .NET Core 3.1 API on clean architecture with an Angular 10 front end.",
+ "Built metric and forecast features for TeleTracking's OPUS hospital operations platform in React, Redux and Tailwind CSS, and scenario and campus APIs in Python on AWS Lambda, Terraform and Snowflake, in a microservices and micro-frontend design."])
 s+=job('Senior Software Engineer, contracts for Dusseauand and SETVI','05/2023 to 07/2023 and 08/2022 to 10/2022',[
  'Built a safety-policy survey platform with branching logic on Next.js, Supabase and Edge Functions; delivered a campaign management feature with React, TypeScript and GraphQL.'])
 s+=job('Software Developer, Moha Softdrinks','10/2016 to 08/2020',[
- 'Built a React fleet management system for live fuel and vehicle tracking, extended Microsoft Dynamics NAV ERP and automated A/B and multivariate testing.'])
+ 'Led a team of 3 to build Vehicle Gate Pass, a React fleet app with a Node.js GraphQL back end that tracks vehicles and fuel use, and an e-commerce app for retailers on the same stack.',
+ 'Gathered requirements, wrote requirement documents and customized Microsoft Dynamics NAV ERP workflows across departments with stakeholders.',
+ 'Automated A/B and multivariate testing.'])
 s+=job('Application Developer, Hawassa University','11/2013 to 12/2016',[
- 'Built an e-learning and campus platform (React, React Native, Node.js) earning over 1 million ETB a month, and integrated the Koha library system, cutting book procurement costs by 23% in the first quarter.'])
+ 'Built an e-learning and campus platform (React, React Native, Node.js) earning over 1 million ETB a month, and integrated the Koha library system, cutting book procurement costs by 23% in the first quarter.',
+ 'Led the teams that built a hospital management system for Aynalem Primary Hospital (Angular, Node.js, PostgreSQL) and a revenue management system for the forestry campus (.NET MVC, SQL Server).',
+ 'Built LabSys, a chemical lab inventory and sales system, with Angular, Node.js and PostgreSQL.'])
 s+=[KeepTogether(sec('Selected project')+[Paragraph('YeneGwezna, an Ethiopian road trip planner',jt),
  Paragraph('.NET 9 microservices with domain-driven design and CQRS, GPT-4o streaming over server-sent events, Amadeus travel data, Mapbox routing and Stripe payments, with a React, Vite and Tailwind CSS front end.',body)])]
 sk=[('Agentic AI','MCP servers and tool design, agent orchestration, multi-agent systems, RAG, prompt and evaluation design, LangChain, Anthropic, OpenAI and Azure OpenAI'),
@@ -75,8 +80,8 @@ s+=[KeepTogether(sec('Education and recognition')+[Paragraph('<b>BSc in Informat
  Paragraph('Client Certificate of Recognition for the Debias survey platform (2022); Certificate of Recognition for a digital advertising board (2018); Employee of the Month, Hawassa University (2015).',body)])]
 def foot(c,d):
     c.saveState();c.setFont('C',8.5);c.setFillColor(SOFT)
-    c.drawString(18*mm,10*mm,'Tewodros (Teddy) Girma · teddy-gh.github.io');c.drawRightString(A4[0]-18*mm,10*mm,f'Page {d.page}');c.restoreState()
+    c.drawString(18*mm,10*mm,'Tewodros Girma · teddy-gh.github.io');c.drawRightString(A4[0]-18*mm,10*mm,f'Page {d.page}');c.restoreState()
 doc=SimpleDocTemplate(sys.argv[1],pagesize=A4,leftMargin=18*mm,rightMargin=18*mm,topMargin=16*mm,bottomMargin=18*mm,
- title='Tewodros (Teddy) Girma CV',author='Tewodros Girma',subject='Senior AI/Fullstack Engineer CV',keywords='AI engineer, MCP, agentic AI, fullstack, Azure, FastAPI')
+ title='Tewodros Girma CV',author='Tewodros Girma',subject='Senior AI/Fullstack Engineer CV',keywords='AI engineer, MCP, agentic AI, fullstack, Azure, FastAPI')
 doc.build(s,onFirstPage=foot,onLaterPages=foot)
 print('ok')
