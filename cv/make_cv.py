@@ -31,7 +31,7 @@ def job(title,where,points):
 s=[]
 s+=[Paragraph('Tewodros Girma',name),Paragraph('Senior AI/Fullstack Engineer, 13+ years',role),
  Paragraph('Website: '+L('https://teddy-gh.github.io/','teddy-gh.github.io')+' &nbsp;·&nbsp; Email: '+L('mailto:teddygirma20@gmail.com','teddygirma20@gmail.com'),contact),
- Paragraph('LinkedIn: '+L('https://www.linkedin.com/in/tewodros-girma1/','linkedin.com/in/tewodros-girma1')+' &nbsp;·&nbsp; GitHub: '+L('https://github.com/Teddy-GH','github.com/Teddy-GH'),ParagraphStyle('c2',parent=contact,spaceBefore=0)),
+ Paragraph('LinkedIn: '+L('https://www.linkedin.com/in/tewodrosgirma/','linkedin.com/in/tewodrosgirma')+' &nbsp;·&nbsp; GitHub: '+L('https://github.com/Teddy-GH','github.com/Teddy-GH'),ParagraphStyle('c2',parent=contact,spaceBefore=0)),
  Paragraph('Addis Ababa, Ethiopia (UTC+3) &nbsp;·&nbsp; English and Amharic',ParagraphStyle('c3',parent=contact,spaceBefore=0))]
 s+=sec('Profile')
 s+=[Paragraph("I build AI systems that run in production: agents, the tools they call, and the full-stack products around them. Today I turn enterprise APIs into safe, governed tools for AI agents using the Model Context Protocol (MCP), Azure API Management and Python services. Before AI, I spent a decade shipping SaaS, fintech, healthcare and education platforms for clients in the US, Canada and Ethiopia, and leading the teams that built them.",body)]
@@ -66,10 +66,7 @@ s+=job('Application Developer, Hawassa University','11/2013 to 12/2016',[
  'Built LabSys, a chemical lab inventory and sales system, with Angular, Node.js and PostgreSQL.'])
 s+=[KeepTogether(sec('Selected project')+[Paragraph('YeneGwezna, an Ethiopian road trip planner',jt),
  Paragraph('.NET 9 microservices with domain-driven design and CQRS, GPT-4o streaming over server-sent events, Amadeus travel data, Mapbox routing and Stripe payments, with a React, Vite and Tailwind CSS front end.',body)])]
-sk=[('Agentic AI','MCP servers and tool design, agent orchestration, multi-agent systems, RAG, prompt and evaluation design, LangChain, Anthropic, OpenAI and Azure OpenAI'),
- ('Architecture','Multi-tenant SaaS, schema-per-tenant PostgreSQL, microservices and micro-frontends, DDD and CQRS, Microsoft Entra ID, Redis, Azure Service Bus'),
- ('Full stack','Python and FastAPI, .NET and C#, Java Spring Boot, Node.js, NestJS, GraphQL, React, Next.js, TypeScript, React Native, PWAs'),
- ('Cloud and delivery','Azure and API Management, AWS Lambda, Terraform, Docker, Azure DevOps, GitHub Actions, GitLab CI, TDD with Jest, RTL and xUnit')]
+sk=[('Agentic AI', 'MCP servers and tool design, agent orchestration, multi-agent systems, RAG, prompt engineering and evaluation, generative AI, LangChain, Anthropic, OpenAI and Azure OpenAI'), ('Architecture', 'Solution architecture, multi-tenant SaaS, schema-per-tenant PostgreSQL, microservices and micro-frontends, DDD and CQRS, clean architecture, Microsoft Entra ID, Redis, Azure Service Bus'), ('Backend', 'Python and FastAPI, .NET, ASP.NET Core and C#, Java and Spring Boot, Node.js, Express and NestJS, REST and GraphQL, Entity Framework, Dapper, TypeORM, Hangfire'), ('Frontend and mobile', 'React, Next.js, TypeScript, Angular, RxJS, Redux, NGXS, Tailwind CSS, Ant Design, React Native, PWAs, Storybook'), ('Data and ML', 'Machine learning, data engineering, fraud detection, credit scoring, time series forecasting, Snowflake, PostgreSQL, SQL Server, MongoDB'), ('Cloud and delivery', 'Azure, API Management and Azure Functions, AWS Lambda, Terraform, Docker, Kubernetes, Azure DevOps, GitHub Actions, GitLab CI, Bitbucket, TDD with Jest, RTL and xUnit')]
 W=A4[0]-36*mm
 t=Table([[Paragraph(f'<b>{a}</b>',body),Paragraph(b,body)] for a,b in sk],colWidths=[34*mm,W-34*mm],hAlign='LEFT')
 t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),4),('TOPPADDING',(0,0),(-1,-1),2),('BOTTOMPADDING',(0,0),(-1,-1),2)]))
@@ -80,8 +77,8 @@ s+=[KeepTogether(sec('Education and recognition')+[Paragraph('<b>BSc in Informat
  Paragraph('Client Certificate of Recognition for the Debias survey platform (2022); Certificate of Recognition for a digital advertising board (2018); Employee of the Month, Hawassa University (2015).',body)])]
 def foot(c,d):
     c.saveState();c.setFont('C',8.5);c.setFillColor(SOFT)
-    c.drawString(18*mm,10*mm,'Tewodros Girma · teddy-gh.github.io');c.drawRightString(A4[0]-18*mm,10*mm,f'Page {d.page}');c.restoreState()
-doc=SimpleDocTemplate(sys.argv[1],pagesize=A4,leftMargin=18*mm,rightMargin=18*mm,topMargin=16*mm,bottomMargin=18*mm,
+    c.drawString(18*mm,8*mm,'Tewodros Girma · teddy-gh.github.io');c.drawRightString(A4[0]-18*mm,8*mm,f'Page {d.page}');c.restoreState()
+doc=SimpleDocTemplate(sys.argv[1],pagesize=A4,leftMargin=18*mm,rightMargin=18*mm,topMargin=13*mm,bottomMargin=15*mm,
  title='Tewodros Girma CV',author='Tewodros Girma',subject='Senior AI/Fullstack Engineer CV',keywords='AI engineer, MCP, agentic AI, fullstack, Azure, FastAPI')
 doc.build(s,onFirstPage=foot,onLaterPages=foot)
 print('ok')

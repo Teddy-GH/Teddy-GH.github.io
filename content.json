@@ -392,22 +392,25 @@
    "id": "agentic-ai-and-llms",
    "order": 10,
    "name": "Agentic AI and LLMs",
+   "blurb": "Agents that call real systems through MCP tools, grounded with RAG and checked with evaluations before release.",
    "items": [
     "Model Context Protocol (MCP) servers and tool design",
     "Agent orchestration and multi-agent systems",
     "RAG pipelines",
-    "Prompt and evaluation design",
+    "Prompt engineering and evaluation design",
+    "Generative AI and LLM apps",
     "Streaming AI interfaces",
     "Anthropic, OpenAI and Azure OpenAI",
     "LangChain"
-   ],
-   "blurb": "Agents that call real systems through MCP tools, grounded with RAG and checked with evaluations before release."
+   ]
   },
   {
    "id": "architecture",
    "order": 20,
    "name": "Architecture",
+   "blurb": "Multi-tenant platforms that keep each client's data separate, with clear domain boundaries and event-driven parts.",
    "items": [
+    "Solution architecture",
     "Multi-tenant SaaS",
     "Schema-per-tenant PostgreSQL",
     "Microservices and micro-frontends",
@@ -415,48 +418,81 @@
     "Clean architecture",
     "Microsoft Entra ID single sign-on",
     "Redis and Azure Service Bus"
-   ],
-   "blurb": "Multi-tenant platforms that keep each client's data separate, with clear domain boundaries and event-driven parts."
+   ]
   },
   {
    "id": "full-stack",
    "order": 30,
-   "name": "Full stack",
+   "name": "Backend",
+   "blurb": "APIs and services in Python, .NET, Java and Node, built on clean architecture and covered by unit tests.",
    "items": [
     "Python and FastAPI",
-    ".NET and C#",
-    "Java Spring Boot",
-    "Node.js, NestJS and GraphQL",
+    ".NET, ASP.NET Core and C#",
+    "Java and Spring Boot",
+    "Node.js, Express and NestJS",
+    "REST and GraphQL APIs",
+    "Entity Framework, Dapper and TypeORM",
+    "Hangfire background jobs"
+   ]
+  },
+  {
+   "id": "frontend-and-mobile",
+   "order": 40,
+   "name": "Frontend and mobile",
+   "blurb": "Interfaces in React, Next.js and Angular, from component libraries to offline-first mobile apps.",
+   "items": [
     "React, Next.js and TypeScript",
+    "Angular and RxJS",
+    "Redux and NGXS",
+    "Tailwind CSS, Material UI, Ant Design and Sass",
     "React Native, PWAs and offline-first apps",
-    "Tailwind CSS and Storybook"
-   ],
-   "blurb": "From API to interface across Python, .NET, Java and Node, with React and Next.js on the front."
+    "Storybook and Figma",
+    "Responsive design and web performance"
+   ]
+  },
+  {
+   "id": "data-and-machine-learning",
+   "order": 50,
+   "name": "Data and machine learning",
+   "blurb": "Models and pipelines for fraud detection, credit scoring and forecasting, on SQL, NoSQL and Snowflake data.",
+   "items": [
+    "Machine learning models",
+    "Data engineering pipelines",
+    "Fraud detection and credit scoring",
+    "Time series forecasting",
+    "Snowflake",
+    "PostgreSQL, SQL Server and MongoDB"
+   ]
   },
   {
    "id": "cloud-and-delivery",
-   "order": 40,
+   "order": 60,
    "name": "Cloud and delivery",
+   "blurb": "Azure and AWS infrastructure, shipped through automated tests and CI/CD pipelines.",
    "items": [
-    "Microsoft Azure and API Management",
-    "AWS Lambda and Terraform",
-    "Docker",
-    "CI/CD with Azure DevOps, GitHub Actions and GitLab",
-    "TDD with Jest, RTL and xUnit"
-   ],
-   "blurb": "Azure and AWS infrastructure, shipped through automated tests and CI/CD pipelines."
+    "Microsoft Azure, API Management and Azure Functions",
+    "AWS Lambda",
+    "Terraform",
+    "Docker and Kubernetes",
+    "CI/CD with Azure DevOps, GitHub Actions, GitLab and Bitbucket",
+    "TDD with Jest, RTL and xUnit",
+    "Git and code review"
+   ]
   },
   {
    "id": "leadership",
-   "order": 50,
+   "order": 70,
    "name": "Leadership",
+   "blurb": "About 2.5 years managing teams on national and international projects.",
    "items": [
     "Head of Customer Experience at a fintech",
     "Team lead across client engagements",
+    "Technical leadership and product delivery",
     "Design reviews for rules engines and AI output safety",
-    "Testing and CI/CD standards that stick"
-   ],
-   "blurb": "About 2.5 years managing teams on national and international projects."
+    "Testing and CI/CD standards that stick",
+    "Mentoring and training engineers",
+    "Agile delivery with Jira"
+   ]
   }
  ],
  "principles": [
