@@ -474,7 +474,7 @@ const loadStudies=async()=>{
    if(r.ok){const rows=await r.json();if(rows.length)list=rows.map(x=>({...x.data,id:x.id}))}
   }catch(e){}
  }
- if(!list){try{const r=await fetch('content.json');if(r.ok)list=(await r.json()).projects}catch(e){}}
+ if(!list){try{const r=await fetch('content.json',{cache:'no-cache'});if(r.ok)list=(await r.json()).projects}catch(e){}}
  if(list)showStudies(sorted(list));
 };
 loadStudies();
@@ -498,7 +498,7 @@ const cacheSet=(k,d)=>{try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d
    GitHub's API refreshes dates and descriptions when it answers; it allows each visitor 60 calls an hour. */
 const fetchRepos=async()=>{
  const c=cacheGet('tg-gh-repos-v3');if(c)return c;
- const r0=await fetch('repos.json');if(!r0.ok)throw new Error(r0.status);
+ const r0=await fetch('repos.json',{cache:'no-cache'});if(!r0.ok)throw new Error(r0.status);
  const base=await r0.json();
  try{
   const live={};

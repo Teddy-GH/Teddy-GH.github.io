@@ -755,7 +755,8 @@ const connect=async()=>{
  catch(e){toast('Showing the last saved copy. The live content could not be reached.');}
  if(live){
   const count=COLS.reduce((n,c)=>n+live[c].length,0);
-  if(count){data=norm(live);cacheSet(data);paint()}else needsImport=true;
+  if(count){data=norm(live);cacheSet(data);paint()}
+  else{needsImport=true;if(seed){data=seed;try{localStorage.removeItem(CACHE)}catch(e){}paint()}}
  }
  canEdit=!!store.canEdit&&!!live;
  if(canEdit){$('editToggle').hidden=false;if(store.kind==='supabase')$('signout').hidden=false}
