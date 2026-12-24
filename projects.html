@@ -303,7 +303,7 @@ footer .band{padding-block:24px}
   <div class="mgrid" id="moreList"><!--pre:more-->
  <article class="mcard" id="p-teletracking-opus">
   <h3>OPUS hospital operations platform</h3>
-  <p class="meta">Excellerent Solutions, client project for TeleTracking, 2025</p>
+  <p class="meta">Excellerent Solutions, client project for TeleTracking, 2025</p><span class="status">Delivered 2025</span>
   <p class="mbody">TeleTracking gives hospitals and health systems one operations platform to manage patient flow and capacity.</p>
   <ul class="points"><li>Built new metric components and connected the forecast page to the metrics API, in React, Redux and Tailwind CSS.</li><li>Built the scenario and campus APIs in Python on AWS Lambda, with data in Snowflake.</li></ul>
   <ul class="tags" aria-label="Stack"><li>React</li><li>Redux</li><li>Python</li><li>AWS Lambda</li><li>Snowflake</li></ul>
@@ -331,7 +331,7 @@ footer .band{padding-block:24px}
  </article>
  <article class="mcard" id="p-vehicle-gate-pass">
   <h3>Vehicle Gate Pass fleet app</h3>
-  <p class="meta">Moha Softdrinks, 2017</p>
+  <p class="meta">Moha Softdrinks, 2017</p><span class="status">Delivered 2017</span>
   <p class="mbody">A fleet management app that tracks vehicles and their fuel use.</p>
   <ul class="points"><li>Led a team of 3 using Agile, and built the system administration portal.</li><li>Connected the React app to a GraphQL back end in Node.js, with automated deployments that never interrupted the live system.</li></ul>
   <ul class="tags" aria-label="Stack"><li>React</li><li>GraphQL</li><li>Node.js</li></ul>
@@ -429,7 +429,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 
 /* case studies: render:start */
-const statusOf=m=>{m=String(m||'');if(/to now|present/i.test(m))return '<span class="status live">Current</span>';const y=m.match(/(?:to|–|-)\s*(\d{4})\s*$/);if(y)return `<span class="status">Delivered ${y[1]}</span>`;if(/personal|side/i.test(m))return '<span class="status">Side project</span>';return ''};
+const statusOf=m=>{m=String(m||'');if(/to now|present/i.test(m))return '<span class="status live">Current</span>';const y=m.match(/(?:to|–|-|,)\s*(\d{4})\s*$/);if(y)return `<span class="status">Delivered ${y[1]}</span>`;if(/personal|side/i.test(m))return '<span class="status">Side project</span>';return ''};
 
 const renderStudies=list=>list.map((c,i)=>`
  <article class="study" id="p-${esc(c.id)}">
