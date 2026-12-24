@@ -90,7 +90,7 @@
    "body": "Four platforms for Ethiopian agriculture. ShegaFre organizes the value chain for farmers, agribusinesses and buyers. eVoucher, delivered with the Agricultural Transformation Institute, distributes farm inputs and loans to farmers based on credit score. AgriVa is shared infrastructure that connects smallholder farmer households to finance, insurance, inputs, mechanization, warehousing and markets through one reusable profile per household, with an NFC card that works as offline identity and payment at agro-dealers and aggregation points. The fourth is an insurance platform.",
    "points": [
     "Led backend architecture for ShegaFre on clean architecture with Java Spring Boot, and built the contract, farmer profile and user management modules.",
-    "Secured ShegaFre and eVoucher with Microsoft Identity and JWT, and set the team's unit testing standard.",
+    "Built eVoucher's organization, region and farmer modules, secured ShegaFre and eVoucher with Microsoft Identity and JWT, and set the team's unit testing standard.",
     "Work as a fullstack engineer on AgriVa, the rails that banks, insurers, agro-dealers and off-takers plug into as partners, used by cooperatives, field agents and farmer households."
    ],
    "tags": [
@@ -139,6 +139,179 @@
     "React",
     "Tailwind CSS"
    ]
+  },
+  {
+   "id": "teletracking-opus",
+   "title": "OPUS hospital operations platform",
+   "meta": "Excellerent Solutions, client project for TeleTracking, 2025",
+   "body": "TeleTracking gives hospitals and health systems one operations platform to manage patient flow and capacity.",
+   "points": [
+    "Built new metric components and connected the forecast page to the metrics API, in React, Redux and Tailwind CSS.",
+    "Built the scenario and campus APIs in Python on AWS Lambda, with data in Snowflake."
+   ],
+   "tags": [
+    "React",
+    "Redux",
+    "Python",
+    "AWS Lambda",
+    "Snowflake"
+   ],
+   "order": 110,
+   "featured": false
+  },
+  {
+   "id": "debias-survey-platform",
+   "title": "Debias company survey platform",
+   "meta": "Excellerent Solutions, client project, 2020 to 2021",
+   "body": "A web platform for running company surveys. The client gave us a Certificate of Recognition for it in 2022.",
+   "points": [
+    "Led the team and set up the React front end, the .NET Core back end and the Azure DevOps pipelines.",
+    "Built the survey and landing pages, admin and user management, and reusable React components with Ant Design."
+   ],
+   "tags": [
+    "React",
+    ".NET Core",
+    "PostgreSQL",
+    "Azure DevOps",
+    "Ant Design"
+   ],
+   "order": 120,
+   "featured": false
+  },
+  {
+   "id": "pittsburgh-study-survey-platform",
+   "title": "Research survey platform for The Pittsburgh Study",
+   "meta": "Excellerent Solutions, client project",
+   "body": "The Pittsburgh Study follows children and families in Allegheny County from before birth through high school to test programs at each stage. Its researchers run their surveys on this platform.",
+   "points": [
+    "Built the API on .NET Core 3.1 with clean architecture, including the community and survey endpoints.",
+    "Built the community survey pages in Angular 10, with unit tests."
+   ],
+   "tags": [
+    ".NET Core",
+    "Angular",
+    "Tailwind CSS",
+    "Ant Design"
+   ],
+   "order": 130,
+   "featured": false
+  },
+  {
+   "id": "epp-enterprise-portfolio",
+   "title": "EPP enterprise portfolio platform",
+   "meta": "Excellerent Solutions, internal platform",
+   "body": "A resource management platform for internal projects, employee timesheets and client management, used by more than 10,000 people.",
+   "points": [
+    "Led the team and designed the project module with Angular, Ant Design and NGXS state management.",
+    "Set up Bitbucket pipelines that build and test every pull request before it merges, and trained junior teammates."
+   ],
+   "tags": [
+    "Angular",
+    "NGXS",
+    "Ant Design",
+    "Bitbucket Pipelines"
+   ],
+   "order": 140,
+   "featured": false
+  },
+  {
+   "id": "vehicle-gate-pass",
+   "title": "Vehicle Gate Pass fleet app",
+   "meta": "Moha Softdrinks, 2017",
+   "body": "A fleet management app that tracks vehicles and their fuel use.",
+   "points": [
+    "Led a team of 3 using Agile, and built the system administration portal.",
+    "Connected the React app to a GraphQL back end in Node.js, with automated deployments that never interrupted the live system."
+   ],
+   "tags": [
+    "React",
+    "GraphQL",
+    "Node.js"
+   ],
+   "order": 150,
+   "featured": false
+  },
+  {
+   "id": "e-shop-for-retailers",
+   "title": "E-shop for retailers",
+   "meta": "Moha Softdrinks, 2018 to 2019",
+   "body": "An e-commerce app for boutiques, supermarkets and other retailers.",
+   "points": [
+    "Led a team of 3 using Agile, and built the system administration portal.",
+    "Built the React front end on a GraphQL back end in Node.js."
+   ],
+   "tags": [
+    "React",
+    "GraphQL",
+    "Node.js"
+   ],
+   "order": 160,
+   "featured": false
+  },
+  {
+   "id": "dynamics-nav-erp",
+   "title": "Microsoft Dynamics NAV ERP",
+   "meta": "Moha Softdrinks, 2016 to 2020",
+   "body": "The company's ERP for finance, supply chain, operations, manufacturing, reporting and HR.",
+   "points": [
+    "Worked with the business from start to finish: gathered requirements, wrote the requirement documents and guided developers.",
+    "Customized workflows for several departments, reviewed them with stakeholders, and fixed system issues."
+   ],
+   "tags": [
+    "Dynamics NAV",
+    "SQL Server"
+   ],
+   "order": 170,
+   "featured": false
+  },
+  {
+   "id": "hospital-management-system",
+   "title": "Hospital management system for Aynalem Primary Hospital",
+   "meta": "Team lead, 2014 to 2016",
+   "body": "Patient, laboratory and diagnosis management for a primary hospital.",
+   "points": [
+    "Led the team and was the main contact between the front-end and back-end developers.",
+    "Built the patient, laboratory and diagnosis modules in Angular and Node.js."
+   ],
+   "tags": [
+    "Angular",
+    "Node.js",
+    "PostgreSQL"
+   ],
+   "order": 180,
+   "featured": false
+  },
+  {
+   "id": "revenue-management-system",
+   "title": "Revenue management system for Hawassa University's forestry campus",
+   "meta": "Hawassa University, 2015 to 2016",
+   "body": "A system to manage the forestry campus's revenue.",
+   "points": [
+    "Led design and delivery of both the back end and the front end, and ran communication between the two teams."
+   ],
+   "tags": [
+    ".NET MVC",
+    "SQL Server"
+   ],
+   "order": 190,
+   "featured": false
+  },
+  {
+   "id": "labsys-chemical-lab-inventory",
+   "title": "LabSys chemical lab inventory",
+   "meta": "Hawassa University, 2013 to 2014",
+   "body": "Manages the university's chemical lab inventory and sales for researchers and students.",
+   "points": [
+    "Designed and built the admin side, and connected a Kannel SMS gateway application to it.",
+    "Redesigned reports and screens with Crystal Reports and ng-zorro."
+   ],
+   "tags": [
+    "Angular",
+    "Node.js",
+    "PostgreSQL"
+   ],
+   "order": 200,
+   "featured": false
   }
  ],
  "roles": [
